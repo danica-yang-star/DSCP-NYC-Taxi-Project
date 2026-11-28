@@ -1,0 +1,13 @@
+Total rows: 4635942
+
+Set: train
+Rows: 3708753
+Positive tips: 722747
+Positive tip rate: 0.19487601358192363
+
+Set: test
+Rows: 927189
+Positive tips: 180687
+Positive tip rate: 0.1948761255795744
+
+Saved: ../data/group_a_split.parquet

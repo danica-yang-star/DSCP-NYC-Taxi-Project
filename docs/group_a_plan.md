@@ -50,3 +50,16 @@ Interpret coefficients as associations, not causal effects.
 - Test predictions: record ID, actual label, baseline probability,
   and full-model probability.
 - Robustness checks: follow the rules agreed by the whole group.
+
+## Saved split
+
+- File: /workspace/xyang666/nyc_tipping_A/data/group_a_split.parquet
+- Method: pandas groupby("tip_positive").sample(frac=0.2, random_state=405).
+- Training rows: 3,708,753.
+- Test rows: 927,189.
+- Columns: sample_file, sample_row, tip_positive, split.
+- sample_file identifies the monthly shared v1 sample file.
+- sample_row is the zero-based row position in that file,
+  assigned before filtering valid_for_primary_model.
+- split is either train or test.
+- Both models and both teammates should use this saved split.
