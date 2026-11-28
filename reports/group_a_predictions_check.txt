@@ -1,0 +1,21 @@
+Prediction rows: 927189
+Expected test rows: 927189
+Positive tips: 180687
+
+Missing values:
+sample_file             0
+sample_row              0
+tip_positive            0
+baseline_probability    0
+full_probability        0
+dtype: int64
+
+All rows match the saved test set:
+True
+
+All labels match:
+True
+
+Valid probabilities:
+baseline_probability True
+full_probability True

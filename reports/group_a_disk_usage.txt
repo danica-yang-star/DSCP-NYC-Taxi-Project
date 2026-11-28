@@ -1,0 +1,3 @@
+82M	/workspace/yli2955/dscp_nyc_taxi_shared/v1/samples
+13M	../data/group_a_split.parquet
+18M	../results/group_a_test_predictions.parquet
