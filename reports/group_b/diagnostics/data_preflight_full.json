@@ -1,0 +1,17 @@
+{
+  "review_date": "2026-11-29",
+  "archive_name": "nyc_hvfhv_shared_v1_2022_2025.tar.gz",
+  "archive_bytes": 79756986,
+  "archive_sha256": "e44cbba817501ec9482c810aa0786a6bfc1cf2395e30f75ef25397eb6ced9aa7",
+  "archive_checksum_status": "PASS",
+  "package_checksum_status": "PASS",
+  "manifest_entries_verified": 151,
+  "package_manifest_sha256": "a369b6046746d68f532e0a78453fa239bce3b4f8034c7c9e7bb1360cd5592b68",
+  "sample_files": 48,
+  "sample_bytes": 84903529,
+  "sample_rows_from_parquet_metadata": 4639013,
+  "monthly_summaries": 48,
+  "monthly_audits": 48,
+  "raw_data_downloaded_or_reprocessed": false,
+  "scope": "Existing shared-v1 package reused. No raw TLC files and no Group A analysis."
+}

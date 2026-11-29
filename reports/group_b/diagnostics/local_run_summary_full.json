@@ -1,0 +1,40 @@
+{
+  "run_location": "local macOS",
+  "execution_commit": "d8c9bd388d3a52830331cf59704751162209c4b9",
+  "command": [
+    "../venv/bin/python",
+    "-m",
+    "src.group_b.diagnostics",
+    "--sample-dir",
+    "data/interim/shared_v1_local/v1/samples"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 14.082,
+  "peak_rss_native": 2871820288,
+  "peak_rss_unit": "bytes",
+  "user_cpu_seconds": 14.753366,
+  "system_cpu_seconds": 1.268281,
+  "note": "Local diagnostic reconstruction only; no new Slurm job, no raw-source processing.",
+  "peak_rss_gib": 2.674591064453125,
+  "data_preflight": "data_preflight_full.json",
+  "stderr_bytes": 691,
+  "artifact_sha256": {
+    "coefficients_full.csv": "401175022f7d7c36e5d48b57bcc7d1816853c66f4f00d0e142a513b0eb32e962",
+    "residual_spread_full.csv": "f93a25840f3f169cb1c9ca10efd7a98ab21497de66d1c2673fd1dcc02130993c",
+    "data_preflight_full.json": "b702c856923e3e04635178efa675d4de0c9e92b0951781a0f10ae842b739a95c",
+    "cluster_review_full.csv": "9b0eaaf73c2840eebc52f3789c993ab60f7e54a79e64b02a3691563cd5f9fb0a",
+    "calibration_2025_primary_full.csv": "2a7964ebbe25bbc7b5f4e9c92bef931a3740ff28acd4e975c33f7c499de0bafa",
+    "influence_top100_full.csv": "d6e73770f7a47571602f1c3833189264e7a5088f134f27ade8ff998366e53433",
+    "diagnostics_full.json": "7f5079412076e86c2cdce09f37086850e0d12171ffd792529c1d22302134d833",
+    "qq_quantiles_full.csv": "2e4fd8d41274a2e2835d366953d2f4f144c41cfc80ba25acf620120097a82de2"
+  },
+  "stderr_classification": "PyArrow CPU/cache feature-detection sysctl permission warnings in the sandbox; exit code 0, frozen-model reproduction and independent acceptance passed.",
+  "execution_commit_note": "Local pre-publication commit. Source hashes below identify the code used for the run.",
+  "source_sha256": {
+    "src/group_b/diagnostics.py": "21013dabecfc74bbc83e57eb8763c56a78b6073075995f766fcc9d19e008bdb5",
+    "src/group_b/main_effects.py": "d102ed157aca7bbf07230977c207dbceacf8e7e1bbcb148288ed707ef6e6bf06",
+    "src/group_b/model_candidates.py": "a1766dd7a136451eaf9d1c15eb30e1c76517382aa2fab294aa170ef06d30a1c3",
+    "scripts/group_b/audit_diagnostics_acceptance.py": "ad29ee4194bf6e60b999b7be969237d0467aef2162ea5669dab724c7783b0457",
+    "configs/group_b/bq2_main_effects_v1.json": "0a4e254557a0c02036510351b689797749835c52dcb32598b4c783f2d46e0404"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-11-29",
+  "scope": "Group B only; Group A integration deferred",
+  "archive_and_151_package_hashes": "PASS",
+  "frozen_bq2_full_reproduction": "PASS",
+  "rows": 903434,
+  "month_clusters": 48,
+  "ruff_check": "PASS",
+  "ruff_format_check": "PASS",
+  "group_b_tests_passed": 21,
+  "shell_syntax": "PASS",
+  "committed_B1_B2_BQ2_BQ3_BQ4_acceptance": "PASS",
+  "full_diagnostics_acceptance": "PASS",
+  "diagnostic_figures_visual_review": "COMPLETE",
+  "statistical_assumptions": "Residual shape/spread and tail calibration limitations remain; no replacement models selected",
+  "independent_group_member_review": "PENDING",
+  "root_readme_and_frozen_configurations": "UNCHANGED",
+  "new_hpc_job_submitted": false,
+  "raw_data_reprocessed": false,
+  "execution_branch": "codex/group-b-final-diagnostics-report",
+  "publication_branch": "lanxin-Y/group-b-diagnostics"
+}
