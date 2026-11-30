@@ -1,0 +1,98 @@
+Audited 2022-01: shared=14,732,564, eligible=14,723,577, positive=2,516,995
+Audited 2022-02: shared=16,001,019, eligible=15,989,952, positive=2,962,294
+Audited 2022-03: shared=18,434,153, eligible=18,429,755, positive=3,593,827
+Audited 2022-04: shared=17,733,338, eligible=17,729,038, positive=3,593,234
+Audited 2022-05: shared=18,137,219, eligible=18,126,738, positive=3,672,563
+Audited 2022-06: shared=17,760,362, eligible=17,750,180, positive=3,611,761
+Audited 2022-07: shared=17,447,291, eligible=17,441,628, positive=3,474,573
+Audited 2022-08: shared=17,165,251, eligible=17,157,530, positive=3,413,177
+Audited 2022-09: shared=17,772,520, eligible=17,767,445, positive=3,650,982
+Audited 2022-10: shared=19,281,882, eligible=19,275,502, positive=4,004,622
+Audited 2022-11: shared=18,068,145, eligible=18,064,253, positive=3,725,127
+Audited 2022-12: shared=19,648,731, eligible=19,644,879, positive=4,113,124
+Audited 2023-01: shared=18,465,591, eligible=18,462,090, positive=3,577,686
+Audited 2023-02: shared=17,947,424, eligible=17,944,589, positive=3,136,226
+Audited 2023-03: shared=20,399,853, eligible=20,393,322, positive=3,987,003
+Audited 2023-04: shared=19,133,103, eligible=19,129,765, positive=3,809,158
+Audited 2023-05: shared=19,841,336, eligible=19,838,039, positive=4,058,116
+Audited 2023-06: shared=19,360,670, eligible=19,357,507, positive=3,951,806
+Audited 2023-07: shared=19,131,735, eligible=19,128,467, positive=3,948,375
+Audited 2023-08: shared=18,320,139, eligible=18,315,204, positive=3,604,015
+Audited 2023-09: shared=19,850,491, eligible=19,845,256, positive=3,984,603
+Audited 2023-10: shared=20,186,125, eligible=20,182,734, positive=4,122,681
+Audited 2023-11: shared=19,269,070, eligible=19,265,745, positive=3,947,513
+Audited 2023-12: shared=20,515,951, eligible=20,511,020, positive=4,133,828
+Audited 2024-01: shared=19,663,739, eligible=19,653,311, positive=3,728,673
+Audited 2024-02: shared=19,350,636, eligible=19,347,478, positive=3,666,263
+Audited 2024-03: shared=21,279,708, eligible=21,276,651, positive=4,075,060
+Audited 2024-04: shared=19,732,365, eligible=19,729,766, positive=3,821,699
+Audited 2024-05: shared=20,704,272, eligible=20,701,630, positive=3,997,395
+Audited 2024-06: shared=20,123,027, eligible=20,120,203, positive=3,881,493
+Audited 2024-07: shared=19,182,497, eligible=19,179,822, positive=3,633,761
+Audited 2024-08: shared=19,128,058, eligible=19,125,365, positive=3,543,637
+Audited 2024-09: shared=19,209,311, eligible=19,205,133, positive=3,644,651
+Audited 2024-10: shared=20,026,485, eligible=20,008,150, positive=3,958,074
+Audited 2024-11: shared=19,985,276, eligible=19,982,301, positive=3,797,148
+Audited 2024-12: shared=21,066,841, eligible=21,031,756, positive=4,075,700
+Audited 2025-01: shared=20,403,239, eligible=20,385,856, positive=3,762,701
+Audited 2025-02: shared=19,338,943, eligible=19,335,286, positive=3,422,880
+Audited 2025-03: shared=20,536,497, eligible=20,470,486, positive=3,623,698
+Audited 2025-04: shared=19,753,638, eligible=19,737,425, positive=3,609,153
+Audited 2025-05: shared=21,090,866, eligible=21,087,953, positive=3,918,092
+Audited 2025-06: shared=19,867,522, eligible=19,852,621, positive=3,752,349
+Audited 2025-07: shared=19,652,542, eligible=19,638,283, positive=3,704,958
+Audited 2025-08: shared=19,270,689, eligible=19,083,219, positive=3,569,656
+Audited 2025-09: shared=19,433,599, eligible=19,429,592, positive=3,807,660
+Audited 2025-10: shared=21,306,936, eligible=21,273,694, positive=4,419,892
+Audited 2025-11: shared=20,816,300, eligible=20,811,832, positive=4,065,735
+Audited 2025-12: shared=22,105,418, eligible=22,070,976, positive=4,459,095
+Prepared 2022-01.parquet: train=11,778,739, test=2,944,838
+Prepared 2022-02.parquet: train=12,790,429, test=3,199,523
+Prepared 2022-03.parquet: train=14,744,461, test=3,685,294
+Prepared 2022-04.parquet: train=14,182,508, test=3,546,530
+Prepared 2022-05.parquet: train=14,501,887, test=3,624,851
+Prepared 2022-06.parquet: train=14,199,327, test=3,550,853
+Prepared 2022-07.parquet: train=13,954,274, test=3,487,354
+Prepared 2022-08.parquet: train=13,722,970, test=3,434,560
+Prepared 2022-09.parquet: train=14,212,007, test=3,555,438
+Prepared 2022-10.parquet: train=15,416,568, test=3,858,934
+Prepared 2022-11.parquet: train=14,452,001, test=3,612,252
+Prepared 2022-12.parquet: train=15,718,077, test=3,926,802
+Prepared 2023-01.parquet: train=14,766,840, test=3,695,250
+Prepared 2023-02.parquet: train=14,357,566, test=3,587,023
+Prepared 2023-03.parquet: train=16,313,693, test=4,079,629
+Prepared 2023-04.parquet: train=15,303,252, test=3,826,513
+Prepared 2023-05.parquet: train=15,868,989, test=3,969,050
+Prepared 2023-06.parquet: train=15,487,191, test=3,870,316
+Prepared 2023-07.parquet: train=15,299,949, test=3,828,518
+Prepared 2023-08.parquet: train=14,651,988, test=3,663,216
+Prepared 2023-09.parquet: train=15,879,475, test=3,965,781
+Prepared 2023-10.parquet: train=16,150,644, test=4,032,090
+Prepared 2023-11.parquet: train=15,413,625, test=3,852,120
+Prepared 2023-12.parquet: train=16,405,684, test=4,105,336
+Prepared 2024-01.parquet: train=15,720,631, test=3,932,680
+Prepared 2024-02.parquet: train=15,476,703, test=3,870,775
+Prepared 2024-03.parquet: train=17,019,133, test=4,257,518
+Prepared 2024-04.parquet: train=15,784,983, test=3,944,783
+Prepared 2024-05.parquet: train=16,560,937, test=4,140,693
+Prepared 2024-06.parquet: train=16,097,808, test=4,022,395
+Prepared 2024-07.parquet: train=15,345,235, test=3,834,587
+Prepared 2024-08.parquet: train=15,300,330, test=3,825,035
+Prepared 2024-09.parquet: train=15,367,689, test=3,837,444
+Prepared 2024-10.parquet: train=16,005,455, test=4,002,695
+Prepared 2024-11.parquet: train=15,984,444, test=3,997,857
+Prepared 2024-12.parquet: train=16,825,301, test=4,206,455
+Prepared 2025-01.parquet: train=16,312,312, test=4,073,544
+Prepared 2025-02.parquet: train=15,468,547, test=3,866,739
+Prepared 2025-03.parquet: train=16,377,745, test=4,092,741
+Prepared 2025-04.parquet: train=15,793,022, test=3,944,403
+Prepared 2025-05.parquet: train=16,871,153, test=4,216,800
+Prepared 2025-06.parquet: train=15,882,518, test=3,970,103
+Prepared 2025-07.parquet: train=15,709,671, test=3,928,612
+Prepared 2025-08.parquet: train=15,264,345, test=3,818,874
+Prepared 2025-09.parquet: train=15,544,203, test=3,885,389
+Prepared 2025-10.parquet: train=17,019,216, test=4,254,478
+Prepared 2025-11.parquet: train=16,647,768, test=4,164,064
+Prepared 2025-12.parquet: train=17,659,111, test=4,411,865
+Completed: {"rows": 927013004, "train": 741610404, "test": 185402600, "positive": 180532712, "train_positive": 144426170, "test_positive": 36106542}
+Saved: /workspace/xyang666/nyc_tipping_A/full_v1/prepared/manifest.json

@@ -1,0 +1,248 @@
+{
+  "split_manifest_sha256": "629673dbc793e459f3d9ceb0d08bfd98c45f85538670e72b2df04664966af2a0",
+  "models_sha256": "705e90d4d5158bd97e76215431187ad0637072fff52e0c192a48d6683ebe9c51",
+  "files": [
+    {
+      "file": "2022-01.parquet",
+      "rows": 2944838,
+      "positive": 503267
+    },
+    {
+      "file": "2022-02.parquet",
+      "rows": 3199523,
+      "positive": 592968
+    },
+    {
+      "file": "2022-03.parquet",
+      "rows": 3685294,
+      "positive": 719097
+    },
+    {
+      "file": "2022-04.parquet",
+      "rows": 3546530,
+      "positive": 718583
+    },
+    {
+      "file": "2022-05.parquet",
+      "rows": 3624851,
+      "positive": 733944
+    },
+    {
+      "file": "2022-06.parquet",
+      "rows": 3550853,
+      "positive": 723713
+    },
+    {
+      "file": "2022-07.parquet",
+      "rows": 3487354,
+      "positive": 694293
+    },
+    {
+      "file": "2022-08.parquet",
+      "rows": 3434560,
+      "positive": 682930
+    },
+    {
+      "file": "2022-09.parquet",
+      "rows": 3555438,
+      "positive": 729739
+    },
+    {
+      "file": "2022-10.parquet",
+      "rows": 3858934,
+      "positive": 800823
+    },
+    {
+      "file": "2022-11.parquet",
+      "rows": 3612252,
+      "positive": 744937
+    },
+    {
+      "file": "2022-12.parquet",
+      "rows": 3926802,
+      "positive": 821448
+    },
+    {
+      "file": "2023-01.parquet",
+      "rows": 3695250,
+      "positive": 715697
+    },
+    {
+      "file": "2023-02.parquet",
+      "rows": 3587023,
+      "positive": 626483
+    },
+    {
+      "file": "2023-03.parquet",
+      "rows": 4079629,
+      "positive": 797264
+    },
+    {
+      "file": "2023-04.parquet",
+      "rows": 3826513,
+      "positive": 762209
+    },
+    {
+      "file": "2023-05.parquet",
+      "rows": 3969050,
+      "positive": 811266
+    },
+    {
+      "file": "2023-06.parquet",
+      "rows": 3870316,
+      "positive": 789663
+    },
+    {
+      "file": "2023-07.parquet",
+      "rows": 3828518,
+      "positive": 788935
+    },
+    {
+      "file": "2023-08.parquet",
+      "rows": 3663216,
+      "positive": 721820
+    },
+    {
+      "file": "2023-09.parquet",
+      "rows": 3965781,
+      "positive": 796510
+    },
+    {
+      "file": "2023-10.parquet",
+      "rows": 4032090,
+      "positive": 823676
+    },
+    {
+      "file": "2023-11.parquet",
+      "rows": 3852120,
+      "positive": 789898
+    },
+    {
+      "file": "2023-12.parquet",
+      "rows": 4105336,
+      "positive": 825686
+    },
+    {
+      "file": "2024-01.parquet",
+      "rows": 3932680,
+      "positive": 746201
+    },
+    {
+      "file": "2024-02.parquet",
+      "rows": 3870775,
+      "positive": 733528
+    },
+    {
+      "file": "2024-03.parquet",
+      "rows": 4257518,
+      "positive": 816269
+    },
+    {
+      "file": "2024-04.parquet",
+      "rows": 3944783,
+      "positive": 763937
+    },
+    {
+      "file": "2024-05.parquet",
+      "rows": 4140693,
+      "positive": 799100
+    },
+    {
+      "file": "2024-06.parquet",
+      "rows": 4022395,
+      "positive": 777513
+    },
+    {
+      "file": "2024-07.parquet",
+      "rows": 3834587,
+      "positive": 727543
+    },
+    {
+      "file": "2024-08.parquet",
+      "rows": 3825035,
+      "positive": 709175
+    },
+    {
+      "file": "2024-09.parquet",
+      "rows": 3837444,
+      "positive": 727767
+    },
+    {
+      "file": "2024-10.parquet",
+      "rows": 4002695,
+      "positive": 789951
+    },
+    {
+      "file": "2024-11.parquet",
+      "rows": 3997857,
+      "positive": 759480
+    },
+    {
+      "file": "2024-12.parquet",
+      "rows": 4206455,
+      "positive": 816126
+    },
+    {
+      "file": "2025-01.parquet",
+      "rows": 4073544,
+      "positive": 751774
+    },
+    {
+      "file": "2025-02.parquet",
+      "rows": 3866739,
+      "positive": 685188
+    },
+    {
+      "file": "2025-03.parquet",
+      "rows": 4092741,
+      "positive": 725195
+    },
+    {
+      "file": "2025-04.parquet",
+      "rows": 3944403,
+      "positive": 721817
+    },
+    {
+      "file": "2025-05.parquet",
+      "rows": 4216800,
+      "positive": 783689
+    },
+    {
+      "file": "2025-06.parquet",
+      "rows": 3970103,
+      "positive": 750507
+    },
+    {
+      "file": "2025-07.parquet",
+      "rows": 3928612,
+      "positive": 741643
+    },
+    {
+      "file": "2025-08.parquet",
+      "rows": 3818874,
+      "positive": 713956
+    },
+    {
+      "file": "2025-09.parquet",
+      "rows": 3885389,
+      "positive": 760530
+    },
+    {
+      "file": "2025-10.parquet",
+      "rows": 4254478,
+      "positive": 884684
+    },
+    {
+      "file": "2025-11.parquet",
+      "rows": 4164064,
+      "positive": 812997
+    },
+    {
+      "file": "2025-12.parquet",
+      "rows": 4411865,
+      "positive": 893123
+    }
+  ],
+  "rows": 185402600,
+  "positive": 36106542
+}

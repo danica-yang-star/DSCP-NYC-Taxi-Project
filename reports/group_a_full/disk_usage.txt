@@ -1,0 +1,3 @@
+8.7G	/workspace/xyang666/nyc_tipping_A/full_v1/clean
+6.7G	/workspace/xyang666/nyc_tipping_A/full_v1/prepared
+3.8G	/workspace/xyang666/nyc_tipping_A/full_v1/results/predictions

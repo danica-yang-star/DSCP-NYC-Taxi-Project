@@ -1,3 +1,5 @@
+> This document describes the earlier **0.5% sample analysis**. For the full-data workflow, use [group_a_full_running.md](group_a_full_running.md). The sample results below are retained for reference.
+
 # Group A working plan
 
 Working plan for implementation and discussion with the teammate.

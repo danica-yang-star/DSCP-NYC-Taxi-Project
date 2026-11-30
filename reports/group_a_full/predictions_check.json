@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "rows": 185402600,
+  "positive": 36106542,
+  "records_and_labels_match": true,
+  "missing_values": 0,
+  "valid_probabilities": true,
+  "split_manifest_sha256": "629673dbc793e459f3d9ceb0d08bfd98c45f85538670e72b2df04664966af2a0",
+  "models_sha256": "705e90d4d5158bd97e76215431187ad0637072fff52e0c192a48d6683ebe9c51"
+}
