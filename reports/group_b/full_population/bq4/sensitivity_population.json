@@ -1,0 +1,72 @@
+{
+  "analysis_id": "group_b_bq4_sensitivity_v1",
+  "analysis_status": "FROZEN_BEFORE_SENSITIVITY_FITS",
+  "elapsed_seconds": 10432.83,
+  "figures": [
+    "bq4_sensitivity_summary_population.png",
+    "bq4_leave_one_year_out_population.png"
+  ],
+  "full_population_tip_rate_above_1": 344596,
+  "group_b_rows_available": 180532712,
+  "leave_one_year_out_count": 4,
+  "leave_one_year_out_output": "reports/group_b/full_population/bq4/leave_one_year_out_population.csv",
+  "leave_one_year_out_stability": {
+    "distance_plus_one_mile_percent": {
+      "direction_stable": true,
+      "maximum": 0.3502912611016157,
+      "minimum": 0.10396037857064752,
+      "scenario_count": 4
+    },
+    "fare_10_percent": {
+      "direction_stable": true,
+      "maximum": 8.449658957939468,
+      "minimum": 8.107893682672257,
+      "scenario_count": 4
+    },
+    "lyft_vs_uber_percent": {
+      "direction_stable": true,
+      "maximum": 14.03647171609211,
+      "minimum": 12.507292635138228,
+      "scenario_count": 4
+    },
+    "one_year_percent": {
+      "direction_stable": true,
+      "maximum": -0.5461753728226657,
+      "minimum": -0.7704425167445095,
+      "scenario_count": 4
+    }
+  },
+  "observational_boundary": "Sensitivity checks for conditional associations; no causal interpretation.",
+  "pooled_tip_p99_9": 50.0,
+  "primary_rows_used": 180532712,
+  "run_mode": "POPULATION",
+  "scenario_count": 7,
+  "scenarios_output": "reports/group_b/full_population/bq4/sensitivity_scenarios_population.csv",
+  "stability_summary": {
+    "distance_plus_one_mile_percent": {
+      "direction_stable": true,
+      "maximum": 12.028495594230993,
+      "minimum": 0.1975235294190879,
+      "scenario_count": 5
+    },
+    "fare_10_percent": {
+      "direction_stable": true,
+      "maximum": 8.403741918183691,
+      "minimum": 7.452256255005858,
+      "scenario_count": 5
+    },
+    "lyft_vs_uber_percent": {
+      "direction_stable": true,
+      "maximum": 13.517982408337378,
+      "minimum": 6.67760517459451,
+      "scenario_count": 6
+    },
+    "one_year_percent": {
+      "direction_stable": false,
+      "maximum": 4.02001021056367,
+      "minimum": -0.7275801560293138,
+      "scenario_count": 6
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,29 @@
+{
+  "analysis_id": "group_b_full_population_v1",
+  "status": "FROZEN_BEFORE_POPULATION_FIT",
+  "input_contract": {
+    "scope": "2022-01 through 2025-12",
+    "required_audit_status": "PASS",
+    "population": "valid_for_primary_model is true and tips is greater than zero"
+  },
+  "preserved_analyses": [
+    "B2 candidate comparison",
+    "B-Q2 primary main effects",
+    "B-Q3 prespecified interactions",
+    "B-Q4 sensitivity and leave-one-year-out stability"
+  ],
+  "development_years": [2022, 2023, 2024],
+  "validation_years": [2025],
+  "cluster_variable": "year_month",
+  "reference_levels": {
+    "pickup_hour": 0,
+    "pickup_weekday": "Monday",
+    "month": 1,
+    "pickup_borough_model": "Manhattan",
+    "platform": "Uber"
+  },
+  "new_predictors": [],
+  "dropoff_location_policy": "DOLocationID is audited and retained in the source data but is not added to the frozen Group B models.",
+  "output_namespace": "reports/group_b/full_population",
+  "result_policy": "All estimates, intervals, metrics, tests, and conclusions are computed at runtime; no fitted result is frozen in this configuration."
+}

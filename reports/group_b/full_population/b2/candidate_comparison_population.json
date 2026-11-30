@@ -1,0 +1,65 @@
+{
+  "calibration_output": "reports/group_b/full_population/b2/calibration_2025_population.csv",
+  "candidate_selection_status": "AWAITING_DIAGNOSTIC_REVIEW",
+  "collinearity": {
+    "log_fare_vs_log1p_miles_pearson": 0.8721844051932235,
+    "ols_design_condition_number": 111.41742588117637,
+    "two_predictor_vif": 4.178953428119776
+  },
+  "development_rows_available": 134416843,
+  "development_rows_used": 134416843,
+  "elapsed_seconds": 10429.907,
+  "figures": [
+    "b2_tip_distribution_population.png",
+    "b2_monthly_median_tip_population.png",
+    "b2_validation_calibration_population.png"
+  ],
+  "formulas": {
+    "gamma_glm_log_link": "tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + C(borough_for_model, Treatment(reference=\"Manhattan\")) + C(platform, Treatment(reference=\"Uber\")) + year_centered + C(month, Treatment(reference=1)) + lyft_x_year + lyft_x_bronx + lyft_x_brooklyn + lyft_x_queens + lyft_x_staten_island",
+    "lognormal_ols_duan_smearing": "log_tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + C(borough_for_model, Treatment(reference=\"Manhattan\")) + C(platform, Treatment(reference=\"Uber\")) + year_centered + C(month, Treatment(reference=1)) + lyft_x_year + lyft_x_bronx + lyft_x_brooklyn + lyft_x_queens + lyft_x_staten_island"
+  },
+  "group_b_rows": 180532712,
+  "input_directory_name": "clean",
+  "maximum_development_rows": null,
+  "maximum_validation_rows": null,
+  "metric_leader_by_rmse_only": "lognormal_ols_duan_smearing",
+  "model_spec_id": "group_b_candidate_models_v1",
+  "model_spec_status": "FROZEN_BEFORE_CANDIDATE_FIT",
+  "models": {
+    "gamma_glm_log_link": {
+      "converged": true,
+      "iterations": 15,
+      "metrics_2025": {
+        "actual_mean": 6.308689180724322,
+        "mae": 2.012727071765409,
+        "mean_error_actual_minus_predicted": 0.22768410969232003,
+        "median_absolute_error": 1.3803872283976455,
+        "predicted_mean": 6.081005071032004,
+        "rmse": 3.3204567886976006
+      },
+      "parameter_count": 54,
+      "pearson_chi2_per_residual_df": 0.2909182818843223
+    },
+    "lognormal_ols_duan_smearing": {
+      "log_residual_quantiles": {
+        "0.01": -1.2693386579801536,
+        "0.5": 0.05527914295365299,
+        "0.99": 1.0947859865976202
+      },
+      "metrics_2025": {
+        "actual_mean": 6.308689180724322,
+        "mae": 1.9753075755002962,
+        "mean_error_actual_minus_predicted": 0.05654644395326958,
+        "median_absolute_error": 1.3263820344628008,
+        "predicted_mean": 6.252142736771033,
+        "rmse": 3.1933846007699427
+      },
+      "parameter_count": 54,
+      "smearing_factor": 1.1227188789401648
+    }
+  },
+  "run_mode": "POPULATION",
+  "status": "PASS",
+  "validation_rows_available": 46115869,
+  "validation_rows_used": 46115869
+}
