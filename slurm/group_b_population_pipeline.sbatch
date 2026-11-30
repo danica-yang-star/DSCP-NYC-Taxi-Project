@@ -120,7 +120,7 @@ summary = {
     "validation_rows": pipeline["validation_rows"],
     "model_elapsed_seconds": pipeline["elapsed_seconds"],
     "cpu_percent": extract(r"Percent of CPU this job got:\s*(\d+)%", int),
-    "wall_clock": extract(r"Elapsed \(wall clock\) time[^\n]*:\s*([^\n]+)"),
+    "wall_clock": extract(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\):\s*([^\n]+)"),
     "maximum_resident_set_kb": extract(
         r"Maximum resident set size \(kbytes\):\s*(\d+)", int
     ),
