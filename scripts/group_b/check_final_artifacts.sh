@@ -35,3 +35,9 @@ python scripts/group_b/audit_bq4_acceptance.py \
 python scripts/group_b/audit_diagnostics_acceptance.py
 git diff --check
 git status --short --branch
+
+# Population evidence is now authoritative; sample diagnostics cannot satisfy this gate.
+python scripts/group_b/audit_population_acceptance.py \
+    --audit-report reports/audits/full_clean_2022_2025.json \
+    --output-dir reports/group_b/full_population
+python scripts/group_b/audit_population_diagnostics.py
