@@ -1,0 +1,8 @@
+family,level,reference,adjusted_mean_tip,ratio_to_reference
+platform,Uber,Uber,5.727194039845558,1.0
+platform,Lyft,Uber,6.493123195413096,1.1337354994852231
+borough,Manhattan,Manhattan,6.121539118206665,1.0
+borough,Bronx,Manhattan,5.489052113969297,0.8966784346184725
+borough,Brooklyn,Manhattan,5.595827186774132,0.9141209553216834
+borough,Queens,Manhattan,5.861401740273873,0.9575045796637822
+borough,Staten Island,Manhattan,5.9390209747893365,0.970184272305884

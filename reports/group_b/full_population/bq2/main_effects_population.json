@@ -1,0 +1,75 @@
+{
+  "adjusted_predictions_output": "reports/group_b/full_population/bq2/adjusted_predictions_population.csv",
+  "analysis_id": "group_b_bq2_main_effects_v1",
+  "analysis_status": "FROZEN_BEFORE_MAIN_EFFECTS_FIT",
+  "cluster_count": 48,
+  "cluster_variable": "year_month",
+  "effect_table_output": "reports/group_b/full_population/bq2/effect_table_population.csv",
+  "elapsed_seconds": 10430.41,
+  "figures": [
+    "bq2_primary_effects_population.png",
+    "bq2_adjusted_predictions_population.png"
+  ],
+  "group_b_rows_available": 180532712,
+  "incremental_fit": {
+    "m1_minus_m0_adjusted_r_squared": 0.007446312414288392,
+    "m1_minus_m0_r_squared": 0.0074463222127052475
+  },
+  "input_directory_name": "clean",
+  "models": {
+    "M0_trip_time": {
+      "adjusted_r_squared": 0.574728450434611,
+      "aic": 268799424.9645527,
+      "bic": 268800173.46714485,
+      "formula": "log_tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + year_centered + C(month, Treatment(reference=1))",
+      "nobs": 180532712,
+      "parameter_count": 44,
+      "r_squared": 0.574728551727482,
+      "residual_standard_deviation_log_scale": 0.5094228662921996
+    },
+    "M1_primary_main_effects": {
+      "adjusted_r_squared": 0.5821747628488994,
+      "aic": 265610382.2729841,
+      "bic": 265611215.832689,
+      "formula": "log_tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + year_centered + C(month, Treatment(reference=1)) + C(borough_for_model, Treatment(reference=\"Manhattan\")) + C(platform, Treatment(reference=\"Uber\"))",
+      "nobs": 180532712,
+      "parameter_count": 49,
+      "r_squared": 0.5821748739401873,
+      "residual_standard_deviation_log_scale": 0.5049432889060985
+    }
+  },
+  "observational_boundary": "Conditional associations among valid trips with recorded positive tips; no causal interpretation.",
+  "primary_effects": {
+    "distance_plus_one_mile": {
+      "average_dollar_change": 0.014580966080377053,
+      "average_dollar_ci_high": 0.020193332639264136,
+      "average_dollar_ci_low": 0.008976627972405476,
+      "average_percent_change": 0.24598565351484042,
+      "average_percent_ci_high": 0.3406681078969698,
+      "average_percent_ci_low": 0.1514386417182213,
+      "label": "add one trip mile"
+    },
+    "fare_10_percent": {
+      "ci_high": 8.378814219761423,
+      "ci_low": 8.121314662365474,
+      "label": "10% increase in base passenger fare",
+      "percent_change": 8.249987875236615
+    },
+    "lyft_vs_uber": {
+      "ci_high": 14.083416624424855,
+      "ci_low": 12.668100309841012,
+      "label": "Lyft versus Uber",
+      "percent_change": 13.373549948522312
+    },
+    "one_year_trend": {
+      "ci_high": -0.4068018930667078,
+      "ci_low": -0.8831225359241665,
+      "label": "one-calendar-year increase",
+      "percent_change": -0.6452476575964867
+    }
+  },
+  "rows_used": 180532712,
+  "run_mode": "POPULATION",
+  "smearing_factor": 1.121475509751153,
+  "status": "PASS"
+}
