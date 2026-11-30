@@ -20,6 +20,7 @@ RESOURCE_LOG=logs/time-group-b-population-${SLURM_JOB_ID}.txt
 export INPUT_DIR AUDIT_REPORT OUTPUT_DIR RESOURCE_LOG
 
 cd "$PROJECT_DIR"
+export PYTHONPATH="$PROJECT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 source "$PROJECT_DIR/.venv/bin/activate"
 mkdir -p logs "$CACHE_DIR" "$WORK_DIR" "$OUTPUT_DIR"
 
