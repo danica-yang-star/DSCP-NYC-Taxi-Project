@@ -25,6 +25,16 @@ associated with an 8.250% higher modeled mean positive tip (95% month-clustered 
 predictions and smearing fixed. Standardized platform means were $5.727 for Uber
 and $6.493 for Lyft.
 
+Pickup borough was also associated with positive-tip amount. Relative to
+Manhattan, adjusted modeled means were 10.33% lower in Bronx (95% CI
+9.98%-10.69% lower), 8.59% lower in Brooklyn (8.39%-8.78% lower), 4.25% lower
+in Queens (4.05%-4.45% lower), and 2.98% lower in Staten Island (2.73%-3.23%
+lower). Under common smearing, standardized mean positive tips were $6.122,
+$5.489, $5.596, $5.861 and $5.939 for Manhattan, Bronx, Brooklyn, Queens and
+Staten Island, respectively. These are adjusted model estimates, not raw borough
+averages, and they concern amounts among positive-tip trips rather than tipping
+probability. Dollar-mean confidence intervals were not estimated.
+
 Prespecified interactions added only 0.000104 to R-squared. Tail exclusions and
 four leave-one-year-out fits preserved the core association directions. Gamma
 retained the directions with different magnitudes. Omitting fare corresponded to

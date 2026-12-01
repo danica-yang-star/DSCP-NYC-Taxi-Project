@@ -46,6 +46,124 @@ quantiles and influence scores use all eligible rows. No observations are remove
 based on influence flags. OLS Cook's distances are not influence diagnostics for
 the clustered covariance matrix.
 
+## Complete analysis handoff: results and source files
+
+This is the current contributor handoff, including the completed diagnostics.
+Read the [technical results section](../../reports/group_b/group_b_report_section.md)
+for report prose. Use the following population sources to check every analysis;
+full coefficient tables contain the time controls as well as headline contrasts.
+Historical `_pilot` and `_full` sample files must not be mixed into final claims.
+
+### Data scope and response-family comparison
+
+The final cohort is 180,532,712 primary-valid positive-tip trips across 2022-2025,
+with unit weights. The full cleaned dataset contains 927,632,367 rows before the
+Group B eligibility and positive-tip restriction. See the
+[48-month cleaning audit](../../reports/audits/full_clean_2022_2025.json),
+[population run summary](../../reports/group_b/full_population/population_run_summary.json)
+and [population protocol](full_population_protocol.md).
+
+For the two prespecified 54-parameter response-family candidates, 2025 RMSE was
+$3.193 for log-normal OLS with smearing versus $3.320 for Gamma-log; MAE was
+$1.975 versus $2.013. Log-normal led these validation metrics, but neither was
+perfectly calibrated. Fare and distance were correlated (0.872 on the transformed
+scale); the two-predictor VIF was 4.179. Full model definitions, fit metrics and
+selection status are in
+[candidate comparison](../../reports/group_b/full_population/b2/candidate_comparison_population.json);
+[validation deciles](../../reports/group_b/full_population/b2/calibration_2025_population.csv)
+and [B2 figures](../../reports/group_b/full_population/figures/b2/) accompany it.
+The frozen candidate status is preserved; final scientific approval is a group
+review, not an automatic consequence of the lowest RMSE.
+
+### Main associations, including pickup borough
+
+The primary 49-parameter model has log-response R-squared 0.582175 and common
+Duan smearing 1.121476. Controlling for the other variables in the formula:
+
+- A 10% higher fare corresponds to 8.250% higher modeled mean positive tip
+  (95% month-clustered CI 8.121%-8.379%).
+- Lyft versus Uber corresponds to 13.374% higher modeled mean (12.668%-14.083%).
+- One later calendar year corresponds to -0.645% (-0.883% to -0.407%). This
+  linear adjusted trend is not a claim of a monotonic raw yearly average.
+- One additional mile, retaining fare, corresponds to a standardized +0.246%
+  (+0.151% to +0.341%); its frozen interval holds baseline predictions and
+  smearing fixed.
+- **Pickup borough, relative to Manhattan:** Bronx -10.332% (CI -10.685% to
+  -9.978%), Brooklyn -8.588% (-8.783% to -8.392%), Queens -4.250% (-4.447% to
+  -4.052%), Staten Island -2.982% (-3.230% to -2.733%). Each interval excludes
+  zero. These are conditional associations, not causal effects of location.
+- Standardized mean positive tips under common smearing: Manhattan $6.122,
+  Bronx $5.489, Brooklyn $5.596, Queens $5.861, Staten Island $5.939. Platform
+  means: Uber $5.727 and Lyft $6.493. These are model-adjusted estimates, not
+  unadjusted group means; dollar-mean confidence intervals were not estimated.
+
+Sources: [main-effects summary](../../reports/group_b/full_population/bq2/main_effects_population.json),
+[all 49 coefficients and confidence intervals](../../reports/group_b/full_population/bq2/effect_table_population.csv),
+[standardized means](../../reports/group_b/full_population/bq2/adjusted_predictions_population.csv),
+and [B-Q2 figures](../../reports/group_b/full_population/figures/bq2/).
+The complete coefficient table also supplies pickup-hour, weekday and month
+comparisons against their stated reference categories. They are adjustment
+terms; the analysis did not introduce a separate post hoc ranking or model
+search for these controls.
+
+### Prespecified interactions
+
+Platform-by-borough and platform-by-year joint tests support heterogeneity,
+while incremental R-squared is only 0.000104 (about 0.0104 percentage points).
+The borough joint-test p-value stored as 0.0 reflects numerical underflow,
+not literal zero probability. The platform-by-year p-value is 1.77e-5.
+Lyft-versus-Uber contrasts are positive across all 20 borough-year combinations;
+for example, in 2025 they range from 9.42% in Staten Island to 17.10% in
+Brooklyn. These contrasts come from the interaction specification and should
+not be substituted for the primary model's pooled platform estimate.
+
+Sources: [interaction summary and joint tests](../../reports/group_b/full_population/bq3/interactions_population.json),
+[all 20 platform contrasts with intervals](../../reports/group_b/full_population/bq3/platform_contrasts_population.csv),
+[40 standardized means](../../reports/group_b/full_population/bq3/standardized_predictions_population.csv),
+and [B-Q3 figures](../../reports/group_b/full_population/figures/bq3/).
+
+### Leave-one-year-out and sensitivity checks
+
+Across the four leave-one-year-out fits, the fare contrast is +8.108% to
++8.450%, the Lyft contrast +12.507% to +14.036%, the one-mile contrast +0.104%
+to +0.350%, and the year contrast -0.770% to -0.546%. These four directions
+are stable in that check. Excluding tips above the pooled 99.9th percentile
+($50) or tip/fare ratios above 1 also retains these directions.
+
+The broader sensitivity analysis does **not** establish universal stability:
+omitting fare gives a +12.028% distance contrast and changes the year contrast
+to +4.020%; thus distance and year interpretation depends on adjustment.
+Gamma-log preserves the primary directions with different magnitudes.
+The tip-rate analysis has a different response/estimand: its distance contrast
+is -2.782%, its year contrast -1.563%, and its Lyft contrast +14.778%; do not
+present these as the primary dollar-amount results.
+
+Sources: [sensitivity summary](../../reports/group_b/full_population/bq4/sensitivity_population.json),
+[all seven scenario rows, formulas and intervals](../../reports/group_b/full_population/bq4/sensitivity_scenarios_population.csv),
+[all four leave-one-year-out fits](../../reports/group_b/full_population/bq4/leave_one_year_out_population.csv),
+and [B-Q4 figures](../../reports/group_b/full_population/figures/bq4/).
+
+### Diagnostics, reproducibility and remaining work
+
+The findings below cover residual shape, Q-Q tails, unequal spread, leverage,
+Cook's distance and separate 49-parameter B-Q2 validation. The
+[diagnostic numerical report](../../reports/group_b/diagnostics/diagnostics_population.json)
+contains all summary metrics and table/figure hashes; the
+[HPC run summary](../../reports/group_b/diagnostics/population_diagnostics_hpc_run_summary.json)
+links the actual run to source commit and archived execution evidence.
+Code is under `src/group_b/`, Slurm scripts under `slurm/group_b_*.sbatch`,
+and protocols/configuration under `docs/group_b/` and `configs/group_b/`.
+Run `bash scripts/group_b/check_final_artifacts.sh` in the Group B environment
+to check tests and the final artifacts without the large trip dataset.
+
+All completed Group B analyses are available as tracked population outputs;
+no further HPC run is needed for handoff or visualization. Remaining work is
+group scientific review, final figure selection, report editing and later Group A
+integration. Group B says how much is recorded **conditional on a positive tip**;
+it does not answer whether a trip receives a tip. All findings are observational
+associations and the distributional/calibration limitations below must accompany
+the results.
+
 ## Run on Statistics HPC
 
 After activating the Python environment, from a checkout of the contributor branch:

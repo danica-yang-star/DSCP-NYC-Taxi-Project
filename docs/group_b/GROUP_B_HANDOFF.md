@@ -1,5 +1,12 @@
 # Group B handoff: full-population positive-tip analysis
 
+> **Contributor update (2026-11-30):** Full-population diagnostics are now complete
+> on branch `lanxin-Y/group-b-diagnostics` (job 114574). Use the
+> [current results and diagnostics handoff](final_diagnostics.md), which indexes
+> all Group B population analyses, including borough associations, interactions,
+> sensitivity checks, figures and remaining group-review work. The original
+> modeling handoff below records the earlier job-114551 handoff stage.
+
 ## 1. Scope and final status
 
 Group B addresses this observational question:
