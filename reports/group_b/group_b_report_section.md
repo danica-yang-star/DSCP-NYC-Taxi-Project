@@ -1,8 +1,8 @@
-# Group B population results draft
+# Group B population results and limitations
 
-Status: the following numbers use the accepted population run. Final diagnostic
-findings will be added after the population diagnostic job and group review.
-Earlier sample diagnostic findings are not substituted for population diagnostics.
+Status: population modeling and diagnostic computation are complete. Independent
+acceptance passes and diagnostic figures have been reviewed; group scientific
+review remains pending. This section uses population results only.
 
 Group B examined recorded tip amounts among 180,532,712 primary-valid positive-tip
 NYC HVFHV trips from 2022-2025. Final estimation used all 48 cleaned monthly
@@ -31,7 +31,25 @@ retained the directions with different magnitudes. Omitting fare corresponded to
 a much larger distance contrast and reversed the year direction, so distance must
 be interpreted conditional on fare.
 
-Both response-family candidates underpredicted the highest validation decile.
+Full-population diagnostics reproduced the accepted coefficients and clustered
+inference. Log residuals show conditional mean structure, unequal SD across
+fitted bins (0.421-0.638) and departures from normality in the tails. No rows were
+removed following influence screening. In a separate validation of the same
+49-parameter B-Q2 specification, fitting and smearing used 2022-2024 only:
+2025 MAE was $1.975 and RMSE $3.193. Mean observed versus predicted tip was
+$6.309 versus $6.251; in the highest prediction decile it was $18.496 versus
+$16.700, a 9.71% shortfall relative to the observed mean. Some middle deciles
+were overpredicted. Common smearing therefore does not ensure conditional
+calibration, and clustered inference does not repair mean-model misspecification.
+
+These findings support cautious interpretation of the frozen association
+estimates, with explicit distributional and calibration limitations; they do not
+establish an exact log-normal distribution or reliable individual-trip forecasts.
 Results describe conditional associations among recorded positive-tip trips and
-support no causal interpretation. Population diagnostics and the suitability of
-common-smearing dollar means remain to be reviewed before final report wording.
+support no causal interpretation. Final group review and report assembly remain.
+
+Diagnostic evidence: `reports/group_b/diagnostics/diagnostics_population.json`;
+review and file guide: `docs/group_b/final_diagnostics.md`. The calibration plot
+can accompany validation discussion; the four-panel diagnostic figure can go in
+an appendix. This technical section is input to the group report and should be
+condensed when combined with other members' contributions.
