@@ -1,12 +1,9 @@
-"""Tipping by fare: share of trips with a tip, and tip as % of fare among tipped trips.
+"""Tipping by fare: share of trips with a tip, and Group B model vs observed tip share.
 
 Left panel: share of trips with a tip in each $5 fare band (all model-eligible trips).
-Right panel: median tip / base fare among tipped trips in each band, with the line
-implied by the Group B full-population model. The model says
-log(tip) = ... + e * log(fare), so tip / fare is proportional to fare ** (e - 1)
-with all other predictors held fixed. The line is anchored to the observed median
-in --anchor-band; only its shape comes from the model. The shaded band uses the
-95% confidence interval of e.
+Right panel: among tipped trips, total tips / total base fares in each band,
+observed vs predicted by the Group B full-population model applied to every
+tipped trip (predict_fare_bands.py, with all predictors and Duan smearing).
 """
 
 import argparse
@@ -16,7 +13,6 @@ from pathlib import Path
 os.environ.setdefault("MPLCONFIGDIR", str(Path.cwd() / ".mplconfig"))
 
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 from matplotlib.ticker import MultipleLocator, PercentFormatter
 
@@ -52,11 +48,8 @@ def main():
         "--fare", type=Path, required=True, help="final/fare_curve_full.csv"
     )
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--elasticity", type=float, default=0.8317376910860924)
-    parser.add_argument("--elasticity-low", type=float, default=0.8192587066344773)
-    parser.add_argument("--elasticity-high", type=float, default=0.8442166755377075)
     parser.add_argument(
-        "--anchor-band", type=float, default=20.0, help="fare_low of anchor band"
+        "--pred", type=Path, required=True, help="pred_fare_curve_full.csv"
     )
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -68,11 +61,10 @@ def main():
     f["fare_mid"] = f["fare_low"] + 2.5
     f = f.sort_values("fare_mid")
 
-    anchor = f[f["fare_low"] == args.anchor_band].iloc[0]
-    x = np.linspace(FARE_MIN + 2.5, FARE_MAX - 2.5, 200)
-
-    def implied(e):
-        return anchor["median_ratio"] * (x / anchor["fare_mid"]) ** (e - 1)
+    p = pd.read_csv(args.pred)
+    p = p[(p["fare_low"] >= FARE_MIN) & (p["fare_low"] < FARE_MAX)].copy()
+    p["fare_mid"] = p["fare_low"] + 2.5
+    p = p.sort_values("fare_mid")
 
     fig, axes = plt.subplots(1, 2, figsize=(15, 6.2))
 
@@ -91,83 +83,36 @@ def main():
     ax.set_title("Whether riders tip: rises with fare", fontsize=14, loc="left")
 
     ax = axes[1]
-    style(ax, "Median tip as % of base fare\n(tipped trips)", (0.10, 0.32), 0.02)
-    ax.fill_between(
-        x,
-        implied(args.elasticity_low),
-        implied(args.elasticity_high),
-        color=MODEL,
-        alpha=0.18,
-        linewidth=0,
-        zorder=2,
-    )
-    ax.plot(
-        x, implied(args.elasticity), color=MODEL, linewidth=2, linestyle="--", zorder=2
-    )
-    ax.plot(
-        f["fare_mid"],
-        f["median_ratio"],
-        color=DATA,
-        linewidth=2,
-        marker="o",
-        markersize=5,
-        markeredgecolor="white",
-        zorder=3,
-    )
-    last = f.iloc[-1]
-    ax.annotate(
-        "Observed",
-        (last["fare_mid"], last["median_ratio"]),
-        xytext=(8, 6),
-        textcoords="offset points",
-        fontsize=11,
-        va="center",
-    )
-    ax.annotate(
-        f"Single-elasticity\nmodel ({args.elasticity:.2f})",
-        (x[-1], implied(args.elasticity)[-1]),
-        xytext=(8, -4),
-        textcoords="offset points",
-        fontsize=11,
-        va="center",
-    )
-    ax.set_title(
-        "How much tippers give: drops below $20, then holds near 18%",
-        fontsize=14,
-        loc="left",
-    )
+    style(ax, "Total tips as % of total base fares\n(tipped trips)", (0.10, 0.32), 0.02)
+    ax.plot(p["fare_mid"], p["predicted_share"], color=MODEL, linewidth=2,
+            linestyle="--", zorder=2)
+    ax.plot(p["fare_mid"], p["observed_share"], color=DATA, linewidth=2, marker="o",
+            markersize=5, markeredgecolor="white", zorder=3)
+    last = p.iloc[-1]
+    ax.annotate("Observed", (last["fare_mid"], last["observed_share"]),
+                xytext=(8, 6), textcoords="offset points", fontsize=11, va="center")
+    ax.annotate("Group B model\n(predicted)", (last["fare_mid"], last["predicted_share"]),
+                xytext=(8, -6), textcoords="offset points", fontsize=11, va="center")
+    ax.set_title("How much tippers give: observed vs model", fontsize=14, loc="left")
 
     fig.suptitle(
-        "Pricier rides are tipped more often; tip size falls to about 18% of the fare by $20, then holds",
-        fontsize=16,
-        fontweight="bold",
-        x=0.01,
-        ha="left",
-        y=1.0,
+        "Pricier rides are tipped more often; the model's predicted tip share falls faster than observed",
+        fontsize=16, fontweight="bold", x=0.01, ha="left", y=1.0,
     )
     fig.text(
-        0.01,
-        0.945,
-        f"NYC Uber/Lyft trips 2022-2025, model-eligible trips. Model line: Group B full-population model "
-        f"(tip ~ fare^{args.elasticity:.2f}), anchored at the \\${args.anchor_band:.0f}-"
-        f"\\${args.anchor_band + 5:.0f} band; shading = 95% CI of the elasticity.",
-        fontsize=10.5,
-        color="#555555",
-        ha="left",
+        0.01, 0.945,
+        "NYC Uber/Lyft trips 2022-2025, model-eligible trips. Right: Group B log-normal model "
+        "(all predictors, Duan smearing) applied to every tipped trip, summed by fare band.",
+        fontsize=10.5, color="#555555", ha="left",
     )
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(args.out_dir / "fare_curve.png", dpi=200, bbox_inches="tight")
 
-    for lo in (5, 10, 20, 50, 100, 145):
-        row = f[f["fare_low"] == lo].iloc[0]
-        model = anchor["median_ratio"] * (row["fare_mid"] / anchor["fare_mid"]) ** (
-            args.elasticity - 1
-        )
-        print(
-            f"${lo:>3}-{lo + 5}: tip rate {row['tip_rate']:.1%}, observed ratio "
-            f"{row['median_ratio']:.1%}, model shape {model:.1%}"
-        )
-
+    for lo in (5, 10, 15, 20, 30, 50, 100, 145):
+        a = f[f["fare_low"] == lo].iloc[0]
+        b = p[p["fare_low"] == lo].iloc[0]
+        print(f"${lo:>3}-{lo + 5}: tip rate {a['tip_rate']:.1%}, observed share "
+              f"{b['observed_share']:.1%}, predicted share {b['predicted_share']:.1%}")
 
 if __name__ == "__main__":
     main()

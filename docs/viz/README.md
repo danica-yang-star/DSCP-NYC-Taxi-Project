@@ -13,7 +13,9 @@ means a recorded (in-app) tip.
 |---|---|---|---|
 | 1. Aggregate each month | `slurm/viz_aggregate_array.sbatch` -> `scripts/viz/aggregate_month.py` | Slurm array, 48 tasks (`%8`), ~4 GB peak per task | `outputs/viz/agg/*.csv` (not committed) |
 | 2. Combine 48 months | `scripts/viz/combine_months.py` | one short `srun` | `reports/viz/tables/*.csv` |
-| 3. Draw figures | `scripts/viz/plot_*.py` | one short `srun` each | `reports/viz/figures/*.png` |
+| 3. Apply the Group B model to every tipped trip | `slurm/viz_predict_array.sbatch` -> `scripts/viz/predict_fare_bands.py` | Slurm array, 48 tasks (`%8`), ~11 s and ~1.3 GB peak per task | `outputs/viz/pred_agg/*.csv` (not committed) |
+| 4. Combine predictions | `scripts/viz/combine_predictions.py` | one short `srun` | `reports/viz/tables/pred_fare_curve_full.csv` |
+| 5. Draw figures | `scripts/viz/plot_*.py` | one short `srun` each | `reports/viz/figures/*.png` |
 
 Medians cannot be added across months, so each month stores a histogram of the
 tip-to-fare ratio among tipped trips (bin width 0.002); the 48 histograms are
@@ -38,7 +40,15 @@ srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_maps.py 
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_scatter.py --stats $T/zone_stats_full.csv --zones $Z --out-dir $F
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_routes.py  --od $T/od_flows_full.csv --zones $Z --out-dir $F
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_airports.py   --fare $T/fare_curve_full.csv --out-dir $F
-srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_fare_curve.py --fare $T/fare_curve_full.csv --out-dir $F
+# Group B model predictions by fare band (coefficients from the Group B branch)
+mkdir -p outputs/viz/group_b
+P=reports/group_b/full_population/bq2; BR=origin/youming/group-b-positive-tip-modeling
+git show $BR:$P/effect_table_population.csv > outputs/viz/group_b/effect_table_population.csv
+git show $BR:$P/main_effects_population.json > outputs/viz/group_b/main_effects_population.json
+sbatch slurm/viz_predict_array.sbatch
+srun --partition=short --mem=4G --time=00:10:00 \
+    python scripts/viz/combine_predictions.py --agg-dir outputs/viz/pred_agg --out $T/pred_fare_curve_full.csv
+srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_fare_curve.py --fare $T/fare_curve_full.csv --pred $T/pred_fare_curve_full.csv --out-dir $F
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_heatmap.py    --hw $T/hour_weekday_full.csv --out-dir $F
 ```
 
@@ -52,7 +62,7 @@ srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_heatmap.
 | `scatter_tip_rate_vs_ratio.png` | One point per zone (256 zones with at least 5,000 trips and 1,000 tipped trips); correlation 0.64. |
 | `routes_tip_rate.png` | Busiest 200 routes (left) and busiest 150 routes of 3+ miles (right; 81% of their trips touch an airport). LaGuardia-Times Sq 51% tipped; Brownsville-East New York 3%. |
 | `airports_by_fare.png` | LGA vs JFK vs all NYC by $5 fare band. At the same fare, LGA pickups are tipped ~10.7 pp more often than JFK; tip size differs by ~1.4 pp. |
-| `fare_curve.png` | Tip rate rises with fare (15% -> 35%); the observed median tip share stays near 18% above $20, while the Group B single-elasticity model (0.832) implies a falling share (13.6% at $145 vs 17.7% observed). |
+| `fare_curve.png` | Left: tip rate rises with fare (15% -> 35%). Right: among tipped trips, total tips / total fares by fare band, observed vs the Group B model applied to every tipped trip (all predictors, Duan smearing). The model matches the overall mean tip ($5.91 observed vs $5.93 predicted), but its predicted share keeps falling with fare while the observed share stays near 18-19% above $20: it overpredicts mid-range fares (21.3% vs 19.2% at $20-25) and underpredicts high fares (15.8% vs 17.6% at $145-150). |
 | `heatmap_hour_weekday.png` | Tip rate by weekday x hour: 12.6%-22.7%; weekday 10am-2pm 22.0%, weekend 1am-5am 14.3%. |
 
 Zones with fewer than 5,000 trips or 1,000 tipped trips are hatched grey (6 zones).
