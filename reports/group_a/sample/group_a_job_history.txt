@@ -1,0 +1,16 @@
+JobID             State ExitCode    Elapsed  AllocCPUS     ReqMem 
+------------ ---------- -------- ---------- ---------- ---------- 
+114294        COMPLETED      0:0   00:00:03          1         2G 
+114294.batch  COMPLETED      0:0   00:00:03          1            
+114295        COMPLETED      0:0   00:00:02          1         2G 
+114295.batch  COMPLETED      0:0   00:00:02          1            
+114296        COMPLETED      0:0   00:00:07          1         2G 
+114296.batch  COMPLETED      0:0   00:00:07          1            
+114297        COMPLETED      0:0   00:00:04          1         2G 
+114297.batch  COMPLETED      0:0   00:00:04          1            
+114298        COMPLETED      0:0   00:00:11          1         2G 
+114298.batch  COMPLETED      0:0   00:00:11          1            
+114299        COMPLETED      0:0   00:02:51          8        16G 
+114299.batch  COMPLETED      0:0   00:02:51          8            
+114300        COMPLETED      0:0   00:00:03          1         2G 
+114300.batch  COMPLETED      0:0   00:00:03          1            

@@ -1,0 +1,146 @@
+Training rows: 3708753
+Test rows: 927189
+
+Training borough and response counts:
+tip_positive                0       1
+pickup_borough_model                 
+Bronx                  417040   35734
+Brooklyn               799079  173232
+Manhattan             1105204  355805
+Other/Unknown             154      24
+Queens                 620779  148168
+Staten Island           43750    9784
+
+MODEL: baseline
+Optimization terminated successfully.
+         Current function value: 0.486621
+         Iterations 5
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:           tip_positive   No. Observations:              3708753
+Model:                          Logit   Df Residuals:                  3708735
+Method:                           MLE   Df Model:                           17
+Date:                Sat, 28 Nov 2026   Pseudo R-squ.:                 0.01337
+Time:                        13:23:55   Log-Likelihood:            -1.8048e+06
+converged:                       True   LL-Null:                   -1.8292e+06
+Covariance Type:            nonrobust   LLR p-value:                     0.000
+====================================================================================================================
+                                                       coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------
+Intercept                                           -1.6929      0.006   -303.438      0.000      -1.704      -1.682
+C(platform, Treatment(reference='Uber'))[T.Lyft]     0.1027      0.003     34.791      0.000       0.097       0.108
+C(year, Treatment(reference=2022))[T.2023]          -0.0191      0.004     -5.047      0.000      -0.026      -0.012
+C(year, Treatment(reference=2022))[T.2024]          -0.1088      0.004    -28.646      0.000      -0.116      -0.101
+C(year, Treatment(reference=2022))[T.2025]          -0.1433      0.004    -37.621      0.000      -0.151      -0.136
+C(month, Treatment(reference=1))[T.2]               -0.0417      0.007     -6.125      0.000      -0.055      -0.028
+C(month, Treatment(reference=1))[T.3]               -0.0191      0.007     -2.905      0.004      -0.032      -0.006
+C(month, Treatment(reference=1))[T.4]                0.0005      0.007      0.070      0.944      -0.013       0.013
+C(month, Treatment(reference=1))[T.5]               -0.0107      0.007     -1.620      0.105      -0.024       0.002
+C(month, Treatment(reference=1))[T.6]                0.0011      0.007      0.168      0.867      -0.012       0.014
+C(month, Treatment(reference=1))[T.7]                0.0266      0.007      4.008      0.000       0.014       0.040
+C(month, Treatment(reference=1))[T.8]               -0.0088      0.007     -1.317      0.188      -0.022       0.004
+C(month, Treatment(reference=1))[T.9]                0.0043      0.007      0.642      0.521      -0.009       0.017
+C(month, Treatment(reference=1))[T.10]               0.0533      0.007      8.195      0.000       0.041       0.066
+C(month, Treatment(reference=1))[T.11]               0.0259      0.007      3.938      0.000       0.013       0.039
+C(month, Treatment(reference=1))[T.12]               0.0079      0.006      1.211      0.226      -0.005       0.021
+fare_10                                              0.1931      0.001    177.854      0.000       0.191       0.195
+miles_5                                             -0.1944      0.002    -93.052      0.000      -0.198      -0.190
+====================================================================================================================
+Saved results and calculated test probabilities: baseline
+
+MODEL: full
+Optimization terminated successfully.
+         Current function value: 0.478358
+         Iterations 6
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:           tip_positive   No. Observations:              3708753
+Model:                          Logit   Df Residuals:                  3708701
+Method:                           MLE   Df Model:                           51
+Date:                Sat, 28 Nov 2026   Pseudo R-squ.:                 0.03013
+Time:                        13:25:31   Log-Likelihood:            -1.7741e+06
+converged:                       True   LL-Null:                   -1.8292e+06
+Covariance Type:            nonrobust   LLR p-value:                     0.000
+==============================================================================================================================================
+                                                                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                     -1.2532      0.009   -138.619      0.000      -1.271      -1.235
+C(platform, Treatment(reference='Uber'))[T.Lyft]                               0.1006      0.003     33.790      0.000       0.095       0.106
+C(year, Treatment(reference=2022))[T.2023]                                    -0.0097      0.004     -2.548      0.011      -0.017      -0.002
+C(year, Treatment(reference=2022))[T.2024]                                    -0.0827      0.004    -21.591      0.000      -0.090      -0.075
+C(year, Treatment(reference=2022))[T.2025]                                    -0.1045      0.004    -27.201      0.000      -0.112      -0.097
+C(month, Treatment(reference=1))[T.2]                                         -0.0408      0.007     -5.955      0.000      -0.054      -0.027
+C(month, Treatment(reference=1))[T.3]                                         -0.0031      0.007     -0.463      0.643      -0.016       0.010
+C(month, Treatment(reference=1))[T.4]                                          0.0139      0.007      2.081      0.037       0.001       0.027
+C(month, Treatment(reference=1))[T.5]                                          0.0109      0.007      1.648      0.099      -0.002       0.024
+C(month, Treatment(reference=1))[T.6]                                          0.0249      0.007      3.736      0.000       0.012       0.038
+C(month, Treatment(reference=1))[T.7]                                          0.0429      0.007      6.416      0.000       0.030       0.056
+C(month, Treatment(reference=1))[T.8]                                          0.0114      0.007      1.683      0.092      -0.002       0.025
+C(month, Treatment(reference=1))[T.9]                                          0.0253      0.007      3.794      0.000       0.012       0.038
+C(month, Treatment(reference=1))[T.10]                                         0.0701      0.007     10.693      0.000       0.057       0.083
+C(month, Treatment(reference=1))[T.11]                                         0.0443      0.007      6.675      0.000       0.031       0.057
+C(month, Treatment(reference=1))[T.12]                                         0.0379      0.007      5.786      0.000       0.025       0.051
+C(pickup_borough_model, Treatment(reference='Manhattan'))[T.Bronx]            -1.2111      0.006   -204.042      0.000      -1.223      -1.199
+C(pickup_borough_model, Treatment(reference='Manhattan'))[T.Brooklyn]         -0.3167      0.003    -94.701      0.000      -0.323      -0.310
+C(pickup_borough_model, Treatment(reference='Manhattan'))[T.Other/Unknown]    -0.6376      0.220     -2.898      0.004      -1.069      -0.206
+C(pickup_borough_model, Treatment(reference='Manhattan'))[T.Queens]           -0.2662      0.004    -73.946      0.000      -0.273      -0.259
+C(pickup_borough_model, Treatment(reference='Manhattan'))[T.Staten Island]    -0.2756      0.011    -24.072      0.000      -0.298      -0.253
+C(pickup_hour, Treatment(reference=12))[T.0]                                  -0.3605      0.010    -37.683      0.000      -0.379      -0.342
+C(pickup_hour, Treatment(reference=12))[T.1]                                  -0.4302      0.011    -39.521      0.000      -0.451      -0.409
+C(pickup_hour, Treatment(reference=12))[T.2]                                  -0.4905      0.012    -39.312      0.000      -0.515      -0.466
+C(pickup_hour, Treatment(reference=12))[T.3]                                  -0.5200      0.014    -37.845      0.000      -0.547      -0.493
+C(pickup_hour, Treatment(reference=12))[T.4]                                  -0.3711      0.013    -28.413      0.000      -0.397      -0.346
+C(pickup_hour, Treatment(reference=12))[T.5]                                  -0.1848      0.012    -15.590      0.000      -0.208      -0.162
+C(pickup_hour, Treatment(reference=12))[T.6]                                  -0.2266      0.010    -21.827      0.000      -0.247      -0.206
+C(pickup_hour, Treatment(reference=12))[T.7]                                  -0.2215      0.009    -24.049      0.000      -0.240      -0.203
+C(pickup_hour, Treatment(reference=12))[T.8]                                  -0.1717      0.009    -19.860      0.000      -0.189      -0.155
+C(pickup_hour, Treatment(reference=12))[T.9]                                  -0.0648      0.009     -7.519      0.000      -0.082      -0.048
+C(pickup_hour, Treatment(reference=12))[T.10]                                  0.0078      0.009      0.897      0.370      -0.009       0.025
+C(pickup_hour, Treatment(reference=12))[T.11]                                  0.0277      0.009      3.196      0.001       0.011       0.045
+C(pickup_hour, Treatment(reference=12))[T.13]                                 -0.0338      0.009     -3.928      0.000      -0.051      -0.017
+C(pickup_hour, Treatment(reference=12))[T.14]                                 -0.0871      0.009    -10.241      0.000      -0.104      -0.070
+C(pickup_hour, Treatment(reference=12))[T.15]                                 -0.1210      0.008    -14.260      0.000      -0.138      -0.104
+C(pickup_hour, Treatment(reference=12))[T.16]                                 -0.1104      0.008    -13.126      0.000      -0.127      -0.094
+C(pickup_hour, Treatment(reference=12))[T.17]                                 -0.1079      0.008    -13.155      0.000      -0.124      -0.092
+C(pickup_hour, Treatment(reference=12))[T.18]                                 -0.0841      0.008    -10.377      0.000      -0.100      -0.068
+C(pickup_hour, Treatment(reference=12))[T.19]                                 -0.1387      0.008    -16.883      0.000      -0.155      -0.123
+C(pickup_hour, Treatment(reference=12))[T.20]                                 -0.1803      0.008    -21.542      0.000      -0.197      -0.164
+C(pickup_hour, Treatment(reference=12))[T.21]                                 -0.1830      0.008    -21.813      0.000      -0.199      -0.167
+C(pickup_hour, Treatment(reference=12))[T.22]                                 -0.2313      0.008    -27.350      0.000      -0.248      -0.215
+C(pickup_hour, Treatment(reference=12))[T.23]                                 -0.3012      0.009    -34.276      0.000      -0.318      -0.284
+C(pickup_weekday, Treatment(reference='Monday'))[T.Friday]                    -0.0446      0.005     -8.789      0.000      -0.055      -0.035
+C(pickup_weekday, Treatment(reference='Monday'))[T.Saturday]                  -0.0109      0.005     -2.172      0.030      -0.021      -0.001
+C(pickup_weekday, Treatment(reference='Monday'))[T.Sunday]                    -0.0655      0.005    -12.496      0.000      -0.076      -0.055
+C(pickup_weekday, Treatment(reference='Monday'))[T.Thursday]                  -0.0110      0.005     -2.126      0.034      -0.021      -0.001
+C(pickup_weekday, Treatment(reference='Monday'))[T.Tuesday]                    0.0272      0.005      5.171      0.000       0.017       0.037
+C(pickup_weekday, Treatment(reference='Monday'))[T.Wednesday]                  0.0182      0.005      3.518      0.000       0.008       0.028
+fare_10                                                                        0.1313      0.001    117.485      0.000       0.129       0.134
+miles_5                                                                       -0.0963      0.002    -44.793      0.000      -0.101      -0.092
+==============================================================================================================================================
+Saved results and calculated test probabilities: full
+
+Prediction rows: 927189
+Saved: ../results/group_a_test_predictions.parquet
+	Command being timed: "/workspace/xyang666/nyc_tipping_A/.venv-a/bin/python -u scripts/fit_models.py"
+	User time (seconds): 401.57
+	System time (seconds): 11.66
+	Percent of CPU this job got: 242%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:50.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6013020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 1145408
+	Voluntary context switches: 12358
+	Involuntary context switches: 43313
+	Swaps: 0
+	File system inputs: 288
+	File system outputs: 35064
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,23 @@
+{
+  "manifest_sha256": "629673dbc793e459f3d9ceb0d08bfd98c45f85538670e72b2df04664966af2a0",
+  "models": {
+    "baseline": {
+      "nobs": 741610404,
+      "positive": 144426170,
+      "loglik": -360801199.8426342,
+      "iterations": 4,
+      "converged": true,
+      "max_step": 3.7241607000513538e-09,
+      "score_per_row": 6.111232008443789e-10
+    },
+    "full": {
+      "nobs": 741610404,
+      "positive": 144426170,
+      "loglik": -354650832.3765905,
+      "iterations": 5,
+      "converged": true,
+      "max_step": 2.8006456238776686e-09,
+      "score_per_row": 4.968032749764111e-11
+    }
+  }
+}

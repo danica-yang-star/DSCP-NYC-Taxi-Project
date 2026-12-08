@@ -1,0 +1,4 @@
+# Visualization environment, compatible with both modeling groups.
+-r requirements.txt
+geopandas>=1,<2
+matplotlib>=3.9,<4
