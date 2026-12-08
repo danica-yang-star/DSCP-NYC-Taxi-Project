@@ -9,10 +9,16 @@ Training: 741,610,404 rows. Test: 185,402,600 rows. Prediction check: PASS.
 - `models.npz`, `fit_summary.json`: fitted parameters and convergence metadata.
 - `split_manifest.json`, `prediction_manifest.json`: fixed split and prediction counts.
 - `predictions_check.json`: row/label/probability checks.
+- `model_evaluation.csv`: recovered held-out metrics for both models.
+- `logs/evaluate_full_114548.out`, `logs/evaluate_full_114548_sacct.txt`: original
+  evaluator output and recovered Slurm accounting record (User column omitted).
+- `evaluation_recovery.json`: source paths, SHA-256 checksums and verification limits.
 - `cleaning_audits/`: all monthly cleaning audits.
 - `shared_summaries/`: summaries of shared-valid trips; includes zero-fare/miles records retained at the shared-cleaning stage. Do not treat these as Group A filtered summaries.
 - `actual_submit_commands.txt`, `job_resources.txt`, `disk_usage.txt`, `logs/`: actual HPC run records.
 - `environment.txt`, `requirements.txt`, `code_sha256.txt`: environment and source snapshot.
+
+See [evaluation methods, results and reproduction](../../../docs/group_a/evaluation.md).
 
 Large row-level data and predictions remain at
 `/workspace/xyang666/nyc_tipping_A/full_v1` on HPC.
