@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "recovered_on": "2026-12-08",
+  "transfer": "Read-only HPC extraction supplied by the project team; all four original file SHA-256 values were verified locally before preparing the public copy.",
+  "job_id": "114548",
+  "source_run_record": {
+    "state": "COMPLETED",
+    "elapsed": "00:00:27",
+    "exit_code": "0:0",
+    "allocated_cpus": 1,
+    "requested_memory": "2G"
+  },
+  "files": [
+    {
+      "path": "scripts/group_a/full/evaluate_full.py",
+      "source_path": "evaluate_full.py",
+      "sha256": "48376007b117e75907aa9f256855cac47197fa0b93ed9f2576220f9b783f5423",
+      "bytes": 3339,
+      "sha256_matches_hpc_export": false,
+      "kind": "portable_adaptation"
+    },
+    {
+      "path": "reports/group_a/full/model_evaluation.csv",
+      "source_path": "results/model_evaluation.csv",
+      "sha256": "0ccc4ff1ba9538cc4bef8e71f679170b879bbd9939ff0542af0898bb999e1c61",
+      "bytes": 453,
+      "sha256_matches_hpc_export": false,
+      "kind": "original_csv_lf_line_endings"
+    },
+    {
+      "path": "reports/group_a/full/logs/evaluate_full_114548.out",
+      "source_path": "evaluate_full_114548.out",
+      "sha256": "783e64a482c0d503d563a9646d30c5c388a69030a539e3a53eb869e1df193796",
+      "bytes": 914,
+      "sha256_matches_hpc_export": true,
+      "kind": "original_file"
+    },
+    {
+      "path": "reports/group_a/full/logs/evaluate_full_114548_sacct.txt",
+      "source_path": "sacct output supplied on 2026-12-08",
+      "sha256": "776e9a0e2273f1135d69de9e9b9a1b0bb39a6c5f472aa783d4dc27d5ab650b06",
+      "bytes": 243,
+      "sha256_matches_hpc_export": false,
+      "kind": "accounting_capture_user_column_omitted"
+    }
+  ],
+  "missing_source_files": [
+    {
+      "path": "evaluate_full_114548.err",
+      "error": "No such file or directory",
+      "replacement_created": false
+    }
+  ],
+  "verification_limits": [
+    "Full-population predictions were not accessible in the recovery environment; AUC, Brier and log loss were not recomputed for 185,402,600 trips.",
+    "Synthetic Parquet fixtures independently check the unchanged metric calculations; archived confusion counts, manifests and log totals are reconciled.",
+    "sacct MaxRSS=3380K is the recorded batch-step value; it is not established as the Python evaluator peak memory.",
+    "The original environment snapshot is not published; its locally verified checksum is retained. Active repository requirements provide the installation specification."
+  ],
+  "publication_changes": [
+    "The evaluator replaces hardcoded input/output paths with required --predictions-dir and --output arguments. It creates the output parent and refuses to overwrite an existing result. The metric calculations and population checks are unchanged.",
+    "The sacct capture omits the User column; accounting values are unchanged.",
+    "The machine-local environment snapshot and original personal-directory paths are not published. Install using requirements-group-a.txt.",
+    "The GitHub web editor normalized the CSV line endings from CRLF to LF. All numeric text and fields are unchanged; original and published checksums are both recorded."
+  ],
+  "original_file_checksums": [
+    {
+      "filename": "evaluate_full.py",
+      "sha256": "a9326526cb25eff20490ae751e11cc6d2ca800e6dc94a0fb95986700cbd43285",
+      "bytes": 2902,
+      "verified_locally": true
+    },
+    {
+      "filename": "results/model_evaluation.csv",
+      "sha256": "6b221bf14e9fb72e8b7606a5aefe157ae70151c0bb6aaa8d234bbf7d991b0f8c",
+      "bytes": 456,
+      "verified_locally": true
+    },
+    {
+      "filename": "evaluate_full_114548.out",
+      "sha256": "783e64a482c0d503d563a9646d30c5c388a69030a539e3a53eb869e1df193796",
+      "bytes": 914,
+      "verified_locally": true
+    },
+    {
+      "filename": "requirements-analysis.txt",
+      "sha256": "7d3ee841ca4ab35dbf1781f7023676d2fea583191827f9619edd7ce76d6e8893",
+      "bytes": 2158,
+      "verified_locally": true
+    }
+  ]
+}
