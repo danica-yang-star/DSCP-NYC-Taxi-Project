@@ -14,7 +14,8 @@ Cash tips are unobserved. Results describe associations, not causal effects.
    they are not already restricted to either model population.
 2. **Group A — whether riders tip:** [entry point](docs/group_a/README.md),
    [full-data handoff](docs/group_a/group_a_full_handoff.md),
-   [coefficients and run evidence](reports/group_a/full/).
+   [coefficients and run evidence](reports/group_a/full/), and
+   [held-out evaluation](docs/group_a/evaluation.md).
 3. **Group B — how much tipping riders tip:** [handoff](docs/group_b/GROUP_B_HANDOFF.md),
    [report section](reports/group_b/group_b_report_section.md),
    [full-population results](reports/group_b/full_population/), and
@@ -44,7 +45,7 @@ trips. Keep these distinctions in any final report.
 
 - `configs/`: shared month/source manifests; `configs/group_b/`: frozen model specifications.
 - `src/common/`: shared cleaning; `src/group_b/`: Group B model engines.
-- `scripts/group_a/full/`: Group A full-data cleaner, split, fit, prediction and checks.
+- `scripts/group_a/full/`: Group A full-data cleaner, split, fit, prediction, checks and evaluation.
 - `scripts/group_a/sample/`: historical Group A sample analysis.
 - `scripts/group_b/`: Group B acceptance audits; `scripts/viz/`: visualization pipeline.
 - `docs/group_a/`, `docs/group_b/`, `docs/viz/`: methods and handoffs.
@@ -101,7 +102,10 @@ bash scripts/group_a/full/run.sh check_predictions
 
 Submit these through Slurm with appropriate resources as described in the
 [Group A workflow](docs/group_a/group_a_full_running.md); wait for each stage to
-succeed before starting the next. Group B uses
+succeed before starting the next. The recovered `evaluate_full.py` reads the saved
+predictions without refitting; its input/output arguments
+are described in [the evaluation instructions](docs/group_a/evaluation.md).
+Group B uses
 `slurm/group_b_population_pipeline.sbatch`, then
 `slurm/group_b_population_diagnostics.sbatch`; consult its frozen configuration
 and handoff for input/output locations. Visualization aggregates cleaned files,
