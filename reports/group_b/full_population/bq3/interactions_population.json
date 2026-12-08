@@ -1,0 +1,59 @@
+{
+  "analysis_id": "group_b_bq3_interactions_v1",
+  "analysis_status": "FROZEN_BEFORE_INTERACTION_FIT",
+  "cluster_count": 48,
+  "contrast_count": 20,
+  "contrasts_output": "reports/group_b/full_population/bq3/platform_contrasts_population.csv",
+  "elapsed_seconds": 10431.5,
+  "figures": [
+    "bq3_platform_contrasts_population.png",
+    "bq3_standardized_predictions_population.png"
+  ],
+  "group_b_rows_available": 180532712,
+  "incremental_fit": {
+    "m2_minus_m1_adjusted_r_squared": 0.00010357879175737494,
+    "m2_minus_m1_r_squared": 0.00010359033335838319
+  },
+  "input_directory_name": "clean",
+  "joint_tests": {
+    "platform_by_borough": {
+      "degrees_of_freedom": 4,
+      "p_value": 0.0,
+      "statistic": 4397.195397532185
+    },
+    "platform_by_year": {
+      "degrees_of_freedom": 1,
+      "p_value": 1.7693229541570113e-05,
+      "statistic": 18.422756717852355
+    }
+  },
+  "models": {
+    "M1_primary_main_effects": {
+      "adjusted_r_squared": 0.5821747628488994,
+      "aic": 265610382.2729841,
+      "bic": 265611215.832689,
+      "formula": "log_tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + year_centered + C(month, Treatment(reference=1)) + C(borough_for_model, Treatment(reference=\"Manhattan\")) + C(platform, Treatment(reference=\"Uber\"))",
+      "nobs": 180532712,
+      "parameter_count": 49,
+      "r_squared": 0.5821748739401873,
+      "residual_standard_deviation_log_scale": 0.5049432889060985
+    },
+    "M2_prespecified_interactions": {
+      "adjusted_r_squared": 0.5822783416406567,
+      "aic": 265565627.70202884,
+      "bic": 265566546.3188465,
+      "formula": "log_tips ~ log_fare + log1p_miles + C(pickup_hour, Treatment(reference=0)) + C(pickup_weekday, Treatment(reference=\"Monday\")) + C(borough_for_model, Treatment(reference=\"Manhattan\")) + C(platform, Treatment(reference=\"Uber\")) + year_centered + C(month, Treatment(reference=1)) + lyft_x_year + lyft_x_bronx + lyft_x_brooklyn + lyft_x_queens + lyft_x_staten_island",
+      "nobs": 180532712,
+      "parameter_count": 54,
+      "r_squared": 0.5822784642735457,
+      "residual_standard_deviation_log_scale": 0.5048806973571689
+    }
+  },
+  "observational_boundary": "Conditional platform heterogeneity among valid trips with recorded positive tips; no causal interpretation.",
+  "prediction_count": 40,
+  "predictions_output": "reports/group_b/full_population/bq3/standardized_predictions_population.csv",
+  "rows_used": 180532712,
+  "run_mode": "POPULATION",
+  "smearing_factor": 1.1214552693331863,
+  "status": "PASS"
+}

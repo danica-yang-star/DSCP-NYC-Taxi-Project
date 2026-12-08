@@ -1,0 +1,602 @@
+{
+  "borough_counts": {
+    "Bronx": 113395468,
+    "Brooklyn": 243299641,
+    "Manhattan": 365218615,
+    "Other/Unknown": 41367,
+    "Queens": 192284037,
+    "Staten Island": 13393239
+  },
+  "counts": {
+    "dropoff_location_outside_1_265": 0,
+    "fare_negative": 0,
+    "fare_zero": 481500,
+    "fare_zero_flag_mismatch": 0,
+    "group_b_primary_rows": 180532712,
+    "miles_negative": 0,
+    "miles_zero": 138128,
+    "miles_zero_flag_mismatch": 0,
+    "month_mismatch": 0,
+    "nonfinite_numeric": 0,
+    "pickup_hour_outside_0_23": 0,
+    "pickup_location_outside_1_265": 0,
+    "primary_flag_mismatch": 0,
+    "primary_model_eligible": 927013004,
+    "rows": 927632367,
+    "sample_weight_not_one": 0,
+    "tip_positive_flag_mismatch": 0,
+    "tips_negative": 0,
+    "tips_positive": 180550299,
+    "tips_zero": 747082068
+  },
+  "elapsed_seconds": 760.359,
+  "expected_count_matches": {
+    "primary_model_eligible": true,
+    "rows": true,
+    "tips_positive": true
+  },
+  "expected_counts": {
+    "primary_model_eligible": 927013004,
+    "rows": 927632367,
+    "tips_positive": 180550299
+  },
+  "file_count": 48,
+  "input_directory_name": "clean",
+  "logical_schema_counts": {
+    "913f7c7e70ed": 13,
+    "e62eb2cb5756": 35
+  },
+  "logical_schemas": {
+    "913f7c7e70ed": "year: int64\nmonth: int64\npickup_datetime: timestamp[us]\npickup_hour: int32\npickup_weekday: string\nPULocationID: int64\npickup_borough_raw: string\npickup_borough_model: string\nhvfhs_license_num: string\nplatform: string\nbase_passenger_fare: double\ntrip_miles: double\ntips: double\ntip_positive: bool\nfare_zero_flag: bool\nmiles_zero_flag: bool\nvalid_for_primary_model: bool\nsample_weight: double\nDOLocationID: int64",
+    "e62eb2cb5756": "year: int64\nmonth: int64\npickup_datetime: timestamp[us]\npickup_hour: int32\npickup_weekday: string\nPULocationID: int32\npickup_borough_raw: string\npickup_borough_model: string\nhvfhs_license_num: string\nplatform: string\nbase_passenger_fare: double\ntrip_miles: double\ntips: double\ntip_positive: bool\nfare_zero_flag: bool\nmiles_zero_flag: bool\nvalid_for_primary_model: bool\nsample_weight: double\nDOLocationID: int64"
+  },
+  "metadata_schema_counts": {
+    "7518297de224": 35,
+    "9b970626cfa6": 13
+  },
+  "missing_columns": {},
+  "monthly_files": [
+    {
+      "bytes": 147174269,
+      "file": "model_full_2022-01.parquet",
+      "metadata_rows": 14732564,
+      "month": 1,
+      "month_mismatch": 0,
+      "row_groups": 148,
+      "scanned_rows": 14732564,
+      "year": 2022
+    },
+    {
+      "bytes": 158455073,
+      "file": "model_full_2022-02.parquet",
+      "metadata_rows": 16001019,
+      "month": 2,
+      "month_mismatch": 0,
+      "row_groups": 161,
+      "scanned_rows": 16001019,
+      "year": 2022
+    },
+    {
+      "bytes": 183671635,
+      "file": "model_full_2022-03.parquet",
+      "metadata_rows": 18434153,
+      "month": 3,
+      "month_mismatch": 0,
+      "row_groups": 185,
+      "scanned_rows": 18434153,
+      "year": 2022
+    },
+    {
+      "bytes": 178077611,
+      "file": "model_full_2022-04.parquet",
+      "metadata_rows": 17733338,
+      "month": 4,
+      "month_mismatch": 0,
+      "row_groups": 178,
+      "scanned_rows": 17733338,
+      "year": 2022
+    },
+    {
+      "bytes": 183208629,
+      "file": "model_full_2022-05.parquet",
+      "metadata_rows": 18137219,
+      "month": 5,
+      "month_mismatch": 0,
+      "row_groups": 182,
+      "scanned_rows": 18137219,
+      "year": 2022
+    },
+    {
+      "bytes": 179582484,
+      "file": "model_full_2022-06.parquet",
+      "metadata_rows": 17760362,
+      "month": 6,
+      "month_mismatch": 0,
+      "row_groups": 178,
+      "scanned_rows": 17760362,
+      "year": 2022
+    },
+    {
+      "bytes": 176441560,
+      "file": "model_full_2022-07.parquet",
+      "metadata_rows": 17447291,
+      "month": 7,
+      "month_mismatch": 0,
+      "row_groups": 175,
+      "scanned_rows": 17447291,
+      "year": 2022
+    },
+    {
+      "bytes": 173534570,
+      "file": "model_full_2022-08.parquet",
+      "metadata_rows": 17165251,
+      "month": 8,
+      "month_mismatch": 0,
+      "row_groups": 172,
+      "scanned_rows": 17165251,
+      "year": 2022
+    },
+    {
+      "bytes": 179082347,
+      "file": "model_full_2022-09.parquet",
+      "metadata_rows": 17772520,
+      "month": 9,
+      "month_mismatch": 0,
+      "row_groups": 178,
+      "scanned_rows": 17772520,
+      "year": 2022
+    },
+    {
+      "bytes": 192563159,
+      "file": "model_full_2022-10.parquet",
+      "metadata_rows": 19281882,
+      "month": 10,
+      "month_mismatch": 0,
+      "row_groups": 194,
+      "scanned_rows": 19281882,
+      "year": 2022
+    },
+    {
+      "bytes": 180703325,
+      "file": "model_full_2022-11.parquet",
+      "metadata_rows": 18068145,
+      "month": 11,
+      "month_mismatch": 0,
+      "row_groups": 181,
+      "scanned_rows": 18068145,
+      "year": 2022
+    },
+    {
+      "bytes": 195820642,
+      "file": "model_full_2022-12.parquet",
+      "metadata_rows": 19648731,
+      "month": 12,
+      "month_mismatch": 0,
+      "row_groups": 197,
+      "scanned_rows": 19648731,
+      "year": 2022
+    },
+    {
+      "bytes": 182520276,
+      "file": "model_full_2023-01.parquet",
+      "metadata_rows": 18465591,
+      "month": 1,
+      "month_mismatch": 0,
+      "row_groups": 185,
+      "scanned_rows": 18465591,
+      "year": 2023
+    },
+    {
+      "bytes": 176291505,
+      "file": "model_full_2023-02.parquet",
+      "metadata_rows": 17947424,
+      "month": 2,
+      "month_mismatch": 0,
+      "row_groups": 180,
+      "scanned_rows": 17947424,
+      "year": 2023
+    },
+    {
+      "bytes": 202798477,
+      "file": "model_full_2023-03.parquet",
+      "metadata_rows": 20399853,
+      "month": 3,
+      "month_mismatch": 0,
+      "row_groups": 205,
+      "scanned_rows": 20399853,
+      "year": 2023
+    },
+    {
+      "bytes": 191290180,
+      "file": "model_full_2023-04.parquet",
+      "metadata_rows": 19133103,
+      "month": 4,
+      "month_mismatch": 0,
+      "row_groups": 192,
+      "scanned_rows": 19133103,
+      "year": 2023
+    },
+    {
+      "bytes": 200074356,
+      "file": "model_full_2023-05.parquet",
+      "metadata_rows": 19841336,
+      "month": 5,
+      "month_mismatch": 0,
+      "row_groups": 199,
+      "scanned_rows": 19841336,
+      "year": 2023
+    },
+    {
+      "bytes": 195253403,
+      "file": "model_full_2023-06.parquet",
+      "metadata_rows": 19360670,
+      "month": 6,
+      "month_mismatch": 0,
+      "row_groups": 194,
+      "scanned_rows": 19360670,
+      "year": 2023
+    },
+    {
+      "bytes": 192884109,
+      "file": "model_full_2023-07.parquet",
+      "metadata_rows": 19131735,
+      "month": 7,
+      "month_mismatch": 0,
+      "row_groups": 192,
+      "scanned_rows": 19131735,
+      "year": 2023
+    },
+    {
+      "bytes": 185233381,
+      "file": "model_full_2023-08.parquet",
+      "metadata_rows": 18320139,
+      "month": 8,
+      "month_mismatch": 0,
+      "row_groups": 184,
+      "scanned_rows": 18320139,
+      "year": 2023
+    },
+    {
+      "bytes": 199013055,
+      "file": "model_full_2023-09.parquet",
+      "metadata_rows": 19850491,
+      "month": 9,
+      "month_mismatch": 0,
+      "row_groups": 199,
+      "scanned_rows": 19850491,
+      "year": 2023
+    },
+    {
+      "bytes": 202533504,
+      "file": "model_full_2023-10.parquet",
+      "metadata_rows": 20186125,
+      "month": 10,
+      "month_mismatch": 0,
+      "row_groups": 202,
+      "scanned_rows": 20186125,
+      "year": 2023
+    },
+    {
+      "bytes": 193596307,
+      "file": "model_full_2023-11.parquet",
+      "metadata_rows": 19269070,
+      "month": 11,
+      "month_mismatch": 0,
+      "row_groups": 193,
+      "scanned_rows": 19269070,
+      "year": 2023
+    },
+    {
+      "bytes": 206225275,
+      "file": "model_full_2023-12.parquet",
+      "metadata_rows": 20515951,
+      "month": 12,
+      "month_mismatch": 0,
+      "row_groups": 206,
+      "scanned_rows": 20515951,
+      "year": 2023
+    },
+    {
+      "bytes": 195042359,
+      "file": "model_full_2024-01.parquet",
+      "metadata_rows": 19663739,
+      "month": 1,
+      "month_mismatch": 0,
+      "row_groups": 197,
+      "scanned_rows": 19663739,
+      "year": 2024
+    },
+    {
+      "bytes": 191869428,
+      "file": "model_full_2024-02.parquet",
+      "metadata_rows": 19350636,
+      "month": 2,
+      "month_mismatch": 0,
+      "row_groups": 194,
+      "scanned_rows": 19350636,
+      "year": 2024
+    },
+    {
+      "bytes": 212415946,
+      "file": "model_full_2024-03.parquet",
+      "metadata_rows": 21279708,
+      "month": 3,
+      "month_mismatch": 0,
+      "row_groups": 213,
+      "scanned_rows": 21279708,
+      "year": 2024
+    },
+    {
+      "bytes": 198338817,
+      "file": "model_full_2024-04.parquet",
+      "metadata_rows": 19732365,
+      "month": 4,
+      "month_mismatch": 0,
+      "row_groups": 198,
+      "scanned_rows": 19732365,
+      "year": 2024
+    },
+    {
+      "bytes": 208371837,
+      "file": "model_full_2024-05.parquet",
+      "metadata_rows": 20704272,
+      "month": 5,
+      "month_mismatch": 0,
+      "row_groups": 208,
+      "scanned_rows": 20704272,
+      "year": 2024
+    },
+    {
+      "bytes": 202997343,
+      "file": "model_full_2024-06.parquet",
+      "metadata_rows": 20123027,
+      "month": 6,
+      "month_mismatch": 0,
+      "row_groups": 202,
+      "scanned_rows": 20123027,
+      "year": 2024
+    },
+    {
+      "bytes": 193616357,
+      "file": "model_full_2024-07.parquet",
+      "metadata_rows": 19182497,
+      "month": 7,
+      "month_mismatch": 0,
+      "row_groups": 192,
+      "scanned_rows": 19182497,
+      "year": 2024
+    },
+    {
+      "bytes": 193581875,
+      "file": "model_full_2024-08.parquet",
+      "metadata_rows": 19128058,
+      "month": 8,
+      "month_mismatch": 0,
+      "row_groups": 192,
+      "scanned_rows": 19128058,
+      "year": 2024
+    },
+    {
+      "bytes": 193690747,
+      "file": "model_full_2024-09.parquet",
+      "metadata_rows": 19209311,
+      "month": 9,
+      "month_mismatch": 0,
+      "row_groups": 193,
+      "scanned_rows": 19209311,
+      "year": 2024
+    },
+    {
+      "bytes": 201927954,
+      "file": "model_full_2024-10.parquet",
+      "metadata_rows": 20026485,
+      "month": 10,
+      "month_mismatch": 0,
+      "row_groups": 201,
+      "scanned_rows": 20026485,
+      "year": 2024
+    },
+    {
+      "bytes": 199527841,
+      "file": "model_full_2024-11.parquet",
+      "metadata_rows": 19985276,
+      "month": 11,
+      "month_mismatch": 0,
+      "row_groups": 200,
+      "scanned_rows": 19985276,
+      "year": 2024
+    },
+    {
+      "bytes": 211209204,
+      "file": "model_full_2024-12.parquet",
+      "metadata_rows": 21066841,
+      "month": 12,
+      "month_mismatch": 0,
+      "row_groups": 211,
+      "scanned_rows": 21066841,
+      "year": 2024
+    },
+    {
+      "bytes": 202255745,
+      "file": "model_full_2025-01.parquet",
+      "metadata_rows": 20403239,
+      "month": 1,
+      "month_mismatch": 0,
+      "row_groups": 205,
+      "scanned_rows": 20403239,
+      "year": 2025
+    },
+    {
+      "bytes": 191143293,
+      "file": "model_full_2025-02.parquet",
+      "metadata_rows": 19338943,
+      "month": 2,
+      "month_mismatch": 0,
+      "row_groups": 194,
+      "scanned_rows": 19338943,
+      "year": 2025
+    },
+    {
+      "bytes": 206511288,
+      "file": "model_full_2025-03.parquet",
+      "metadata_rows": 20536497,
+      "month": 3,
+      "month_mismatch": 0,
+      "row_groups": 206,
+      "scanned_rows": 20536497,
+      "year": 2025
+    },
+    {
+      "bytes": 199023735,
+      "file": "model_full_2025-04.parquet",
+      "metadata_rows": 19753638,
+      "month": 4,
+      "month_mismatch": 0,
+      "row_groups": 198,
+      "scanned_rows": 19753638,
+      "year": 2025
+    },
+    {
+      "bytes": 213641552,
+      "file": "model_full_2025-05.parquet",
+      "metadata_rows": 21090866,
+      "month": 5,
+      "month_mismatch": 0,
+      "row_groups": 211,
+      "scanned_rows": 21090866,
+      "year": 2025
+    },
+    {
+      "bytes": 202047233,
+      "file": "model_full_2025-06.parquet",
+      "metadata_rows": 19867522,
+      "month": 6,
+      "month_mismatch": 0,
+      "row_groups": 199,
+      "scanned_rows": 19867522,
+      "year": 2025
+    },
+    {
+      "bytes": 200063231,
+      "file": "model_full_2025-07.parquet",
+      "metadata_rows": 19652542,
+      "month": 7,
+      "month_mismatch": 0,
+      "row_groups": 197,
+      "scanned_rows": 19652542,
+      "year": 2025
+    },
+    {
+      "bytes": 196734393,
+      "file": "model_full_2025-08.parquet",
+      "metadata_rows": 19270689,
+      "month": 8,
+      "month_mismatch": 0,
+      "row_groups": 193,
+      "scanned_rows": 19270689,
+      "year": 2025
+    },
+    {
+      "bytes": 198041387,
+      "file": "model_full_2025-09.parquet",
+      "metadata_rows": 19433599,
+      "month": 9,
+      "month_mismatch": 0,
+      "row_groups": 195,
+      "scanned_rows": 19433599,
+      "year": 2025
+    },
+    {
+      "bytes": 215616184,
+      "file": "model_full_2025-10.parquet",
+      "metadata_rows": 21306936,
+      "month": 10,
+      "month_mismatch": 0,
+      "row_groups": 214,
+      "scanned_rows": 21306936,
+      "year": 2025
+    },
+    {
+      "bytes": 210114616,
+      "file": "model_full_2025-11.parquet",
+      "metadata_rows": 20816300,
+      "month": 11,
+      "month_mismatch": 0,
+      "row_groups": 209,
+      "scanned_rows": 20816300,
+      "year": 2025
+    },
+    {
+      "bytes": 222628659,
+      "file": "model_full_2025-12.parquet",
+      "metadata_rows": 22105418,
+      "month": 12,
+      "month_mismatch": 0,
+      "row_groups": 222,
+      "scanned_rows": 22105418,
+      "year": 2025
+    }
+  ],
+  "null_counts": {
+    "DOLocationID": 0,
+    "PULocationID": 0,
+    "base_passenger_fare": 0,
+    "fare_zero_flag": 0,
+    "miles_zero_flag": 0,
+    "month": 0,
+    "pickup_borough_model": 0,
+    "pickup_hour": 0,
+    "pickup_weekday": 0,
+    "platform": 0,
+    "sample_weight": 0,
+    "tip_positive": 0,
+    "tips": 0,
+    "trip_miles": 0,
+    "valid_for_primary_model": 0,
+    "year": 0
+  },
+  "platform_counts": {
+    "Lyft": 251873294,
+    "Uber": 675759073
+  },
+  "schema_compatibility": {
+    "differences": [
+      {
+        "allowed": true,
+        "field": "PULocationID",
+        "observed_nullable": true,
+        "observed_type": "int32",
+        "reference_nullable": true,
+        "reference_type": "int64",
+        "schema_index": 2
+      }
+    ],
+    "policy": "Schemas must otherwise match exactly; PULocationID may be int32 or int64 because valid TLC location identifiers are restricted to 1-265."
+  },
+  "scope": "2022-01 through 2025-12",
+  "status": "PASS",
+  "structural_checks": {
+    "dropoff_locations_valid": true,
+    "file_count_48": true,
+    "full_data_weight_is_one": true,
+    "logical_schemas_compatible": true,
+    "metadata_row_reconciliation": true,
+    "month_manifest_complete": true,
+    "month_values_match_files": true,
+    "no_negative_fare": true,
+    "no_negative_miles": true,
+    "no_negative_tips": true,
+    "no_nonfinite_numeric": true,
+    "no_required_nulls": true,
+    "pickup_hours_valid": true,
+    "pickup_locations_valid": true,
+    "platforms_supported": true,
+    "primary_flag_consistent": true,
+    "required_columns_present": true,
+    "tip_flag_consistent": true,
+    "zero_flags_consistent": true
+  },
+  "total_bytes": 9316440156,
+  "total_gib": 8.67661103233695,
+  "total_row_groups": 9304
+}

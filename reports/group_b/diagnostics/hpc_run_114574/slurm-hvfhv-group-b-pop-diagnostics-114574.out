@@ -1,0 +1,167 @@
+job_id=114574
+host=marzano05.stat.wisc.edu
+commit=3e96816e4abc5cac4ebd6735226a12ec365bf9e6
+started=2026-11-30T17:44:12-06:00
+Python 3.10.12
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.3.2
+cycler==0.12.1
+exceptiongroup==1.3.2
+fonttools==4.65.0
+formulaic==1.2.2
+idna==3.20
+iniconfig==2.3.1
+interface_meta==2.0.1
+kiwisolver==1.5.1
+matplotlib==3.10.9
+narwhals==2.30.0
+numpy==2.2.6
+packaging==26.4
+pandas==2.3.3
+patsy==1.0.3
+pillow==12.3.0
+pluggy==1.7.0
+pyarrow==22.0.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==3.0.0
+pytz==2026.6
+requests==2.34.2
+ruff==0.17.6
+scipy==1.15.3
+six==1.17.0
+statsmodels==0.15.0
+tomli==2.5.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wrapt==2.5.2
+audited_group_b_rows=180532712
+development_rows=134416843
+validation_rows=46115869
+cluster_count=48
+candidate_metric_leader=lognormal_ols_duan_smearing
+bq2_bq4_primary_consistency=PASS
+GROUP B FULL-POPULATION ACCEPTANCE: PASS
+pass=1 accepted-coefficient residuals, crossproducts and cluster scores
+read=model_full_2022-01.parquet
+read=model_full_2022-02.parquet
+read=model_full_2022-03.parquet
+read=model_full_2022-04.parquet
+read=model_full_2022-05.parquet
+read=model_full_2022-06.parquet
+read=model_full_2022-07.parquet
+read=model_full_2022-08.parquet
+read=model_full_2022-09.parquet
+read=model_full_2022-10.parquet
+read=model_full_2022-11.parquet
+read=model_full_2022-12.parquet
+read=model_full_2023-01.parquet
+read=model_full_2023-02.parquet
+read=model_full_2023-03.parquet
+read=model_full_2023-04.parquet
+read=model_full_2023-05.parquet
+read=model_full_2023-06.parquet
+read=model_full_2023-07.parquet
+read=model_full_2023-08.parquet
+read=model_full_2023-09.parquet
+read=model_full_2023-10.parquet
+read=model_full_2023-11.parquet
+read=model_full_2023-12.parquet
+read=model_full_2024-01.parquet
+read=model_full_2024-02.parquet
+read=model_full_2024-03.parquet
+read=model_full_2024-04.parquet
+read=model_full_2024-05.parquet
+read=model_full_2024-06.parquet
+read=model_full_2024-07.parquet
+read=model_full_2024-08.parquet
+read=model_full_2024-09.parquet
+read=model_full_2024-10.parquet
+read=model_full_2024-11.parquet
+read=model_full_2024-12.parquet
+read=model_full_2025-01.parquet
+read=model_full_2025-02.parquet
+read=model_full_2025-03.parquet
+read=model_full_2025-04.parquet
+read=model_full_2025-05.parquet
+read=model_full_2025-06.parquet
+read=model_full_2025-07.parquet
+read=model_full_2025-08.parquet
+read=model_full_2025-09.parquet
+read=model_full_2025-10.parquet
+read=model_full_2025-11.parquet
+read=model_full_2025-12.parquet
+pass=2 population influence and development-only validation
+read=model_full_2022-01.parquet
+read=model_full_2022-02.parquet
+read=model_full_2022-03.parquet
+read=model_full_2022-04.parquet
+read=model_full_2022-05.parquet
+read=model_full_2022-06.parquet
+read=model_full_2022-07.parquet
+read=model_full_2022-08.parquet
+read=model_full_2022-09.parquet
+read=model_full_2022-10.parquet
+read=model_full_2022-11.parquet
+read=model_full_2022-12.parquet
+read=model_full_2023-01.parquet
+read=model_full_2023-02.parquet
+read=model_full_2023-03.parquet
+read=model_full_2023-04.parquet
+read=model_full_2023-05.parquet
+read=model_full_2023-06.parquet
+read=model_full_2023-07.parquet
+read=model_full_2023-08.parquet
+read=model_full_2023-09.parquet
+read=model_full_2023-10.parquet
+read=model_full_2023-11.parquet
+read=model_full_2023-12.parquet
+read=model_full_2024-01.parquet
+read=model_full_2024-02.parquet
+read=model_full_2024-03.parquet
+read=model_full_2024-04.parquet
+read=model_full_2024-05.parquet
+read=model_full_2024-06.parquet
+read=model_full_2024-07.parquet
+read=model_full_2024-08.parquet
+read=model_full_2024-09.parquet
+read=model_full_2024-10.parquet
+read=model_full_2024-11.parquet
+read=model_full_2024-12.parquet
+read=model_full_2025-01.parquet
+read=model_full_2025-02.parquet
+read=model_full_2025-03.parquet
+read=model_full_2025-04.parquet
+read=model_full_2025-05.parquet
+read=model_full_2025-06.parquet
+read=model_full_2025-07.parquet
+read=model_full_2025-08.parquet
+read=model_full_2025-09.parquet
+read=model_full_2025-10.parquet
+read=model_full_2025-11.parquet
+read=model_full_2025-12.parquet
+stage=exact population quantiles and validation deciles
+{
+  "execution_status": "PASS",
+  "run_mode": "POPULATION",
+  "rows_used": 180532712,
+  "elapsed_seconds": 1221.201
+}
+{
+  "population_diagnostics_acceptance": "PASS",
+  "errors": [],
+  "scientific_review": "Requires group review"
+}
+25f5cba40b2154c58651a6c5b5d576c1be1db728cf4e8320d58428e3c2db7dae  reports/group_b/diagnostics/calibration_2025_primary_population.csv
+57c92812591cf7e5f495a7972ac61e0355373ee860a30b9d793540318056d3c5  reports/group_b/diagnostics/cluster_review_population.csv
+96b7f437740d78be5d7d049fea42ad288ac15aaee2ebcc9d7582f622376b8c2a  reports/group_b/diagnostics/coefficients_population.csv
+bfd2bdb95634229d93d02f9f86cecb2a0fc59bd92970c1e8136298981585fab9  reports/group_b/diagnostics/diagnostics_population.json
+c20203dd059afb5ec643bf9ad839d1843ff2534c0f3ce7ca829903eb885a1a2e  reports/group_b/diagnostics/influence_top100_population.csv
+4b76f0cb5cd7d45083ee0199e5eec77f0e135bf03884fb0d2ca30206763832c5  reports/group_b/diagnostics/qq_quantiles_population.csv
+bd10b1507f1ba7ecb32613f680ca4a90df7731f9cb75ba21ae8526864015ef47  reports/group_b/diagnostics/residual_spread_population.csv
+d5011d097b7eeaa017204a01ce351ebbf25771675ac63c937cc28abfea1924f3  reports/group_b/full_population/figures/diagnostics/primary_diagnostics_population.png
+e0ad1bca1c52d97ee21d71af1dea4150a7f22aaeacd7d551a16d9185bc348747  reports/group_b/full_population/figures/diagnostics/primary_validation_calibration_population.png
+finished=2026-11-30T18:04:39-06:00
