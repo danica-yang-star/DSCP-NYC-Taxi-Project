@@ -1,0 +1,53 @@
+JobID|SubmitLine
+114306_1|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_2|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_3|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_4|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_5|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_6|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_7|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_8|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_9|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_10|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_11|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_12|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_13|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_14|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_15|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_16|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_17|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_18|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_19|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_20|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_21|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_22|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_23|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_24|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_25|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_26|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_27|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_28|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_29|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_30|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_31|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_32|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_33|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_34|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_35|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_36|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_37|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_38|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_39|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_40|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_41|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_42|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_43|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_44|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_45|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_46|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_47|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114306_48|sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+114404|sbatch --dependency=afterok:114306 --partition=short --cpus-per-task=1 --mem=2G --time=04:00:00 --output=../full_v1/logs/prepare_%j.out --error=../full_v1/logs/prepare_%j.err scripts/group_a_full/run.sh prepare_data
+114469|sbatch --partition=short --ntasks=1 --cpus-per-task=16 --mem-per-cpu=1G --time=2-00:00:00 --output=../full_v1/logs/models_%j.out --error=../full_v1/logs/models_%j.err scripts/group_a_full/run.sh fit_models
+114543|sbatch --partition=short --ntasks=1 --cpus-per-task=2 --mem-per-cpu=2G --time=04:00:00 --output=../full_v1/logs/predict_%j.out --error=../full_v1/logs/predict_%j.err scripts/group_a_full/run.sh predict
+114544|sbatch --partition=short --ntasks=1 --cpus-per-task=1 --mem=2G --time=04:00:00 --output=../full_v1/logs/check_%j.out --error=../full_v1/logs/check_%j.err scripts/group_a_full/run.sh check_predictions

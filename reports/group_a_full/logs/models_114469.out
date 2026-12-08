@@ -1,0 +1,14 @@
+MODEL: baseline; expected training rows: 741610404
+iteration=0 loglik=-514045160.606522679 max_step=1.41 score_per_row=0.683
+iteration=1 loglik=-363773116.476977646 max_step=0.263 score_per_row=0.0686
+iteration=2 loglik=-360814866.817552805 max_step=0.0197 score_per_row=0.00378
+iteration=3 loglik=-360801200.311445713 max_step=0.00011 score_per_row=1.84e-05
+iteration=4 loglik=-360801199.842634201 max_step=3.72e-09 score_per_row=6.11e-10
+MODEL: full; expected training rows: 741610404
+iteration=0 loglik=-514045160.606522679 max_step=1.12 score_per_row=0.683
+iteration=1 loglik=-359405051.667767942 max_step=0.455 score_per_row=0.0717
+iteration=2 loglik=-354789868.887923002 max_step=0.169 score_per_row=0.00632
+iteration=3 loglik=-354651483.132930994 max_step=0.0139 score_per_row=0.000267
+iteration=4 loglik=-354650832.398581922 max_step=8.17e-05 score_per_row=1.45e-06
+iteration=5 loglik=-354650832.376590490 max_step=2.8e-09 score_per_row=4.97e-11
+Saved models and coefficient tables: /workspace/xyang666/nyc_tipping_A/full_v1/results

@@ -1,0 +1,8 @@
+JobID             State ExitCode    Elapsed  AllocCPUS     MaxRSS 
+------------ ---------- -------- ---------- ---------- ---------- 
+114294        COMPLETED      0:0   00:00:03          1            
+114294.batch  COMPLETED      0:0   00:00:03          1      3292K 
+114295        COMPLETED      0:0   00:00:02          1            
+114295.batch  COMPLETED      0:0   00:00:02          1      3476K 
+114296        COMPLETED      0:0   00:00:07          1            
+114296.batch  COMPLETED      0:0   00:00:07          1      3356K 
