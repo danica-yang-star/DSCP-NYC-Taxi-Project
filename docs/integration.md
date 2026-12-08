@@ -39,10 +39,12 @@ Other/Unknown boroughs, while Group B's documented model maps special borough
 labels to Manhattan. Group A uses a random fixed split; Group B uses a temporal
 split. Read the respective handoffs when interpreting results.
 
-The supplied Group A artifacts verify fitting and prediction identities, but
-do not supply test-set AUC, accuracy, calibration or robustness analysis.
-Visualization is descriptive and is not a substitute for those checks. No new
-HPC jobs or permissions changes are performed as part of integration.
+The Group A artifacts supplied at integration verified fitting and prediction
+identities, without test-set performance metrics. A subsequent recovery adds
+[the recovered held-out evaluation, metrics and job 114548 evidence](group_a/evaluation.md).
+Calibration and robustness analysis remain outside that recovery. Visualization
+is descriptive and is not a substitute for model evaluation. Neither integration
+nor recovery submits new HPC jobs or changes permissions.
 
 Local verification uses existing Group B tests, a synthetic Group A logistic
 solver comparison against statsmodels, and cross-component population/model
