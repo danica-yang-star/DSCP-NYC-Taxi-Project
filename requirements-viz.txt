@@ -1,6 +1,4 @@
-# Visualization scripts (scripts/viz). Python 3.10+.
-numpy
-pandas
-pyarrow
-geopandas
-matplotlib
+# Visualization environment, compatible with both modeling groups.
+-r requirements.txt
+geopandas>=1,<2
+matplotlib>=3.9,<4

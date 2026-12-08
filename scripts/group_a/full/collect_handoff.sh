@@ -5,7 +5,7 @@ cd /workspace/xyang666/nyc_tipping_A/repo
 
 BRANCH=xingyou/group-a-full-data
 ROOT=/workspace/xyang666/nyc_tipping_A/full_v1
-REPORT=reports/group_a_full
+REPORT=reports/group_a/full
 PYTHON=/workspace/xyang666/nyc_tipping_A/.venv-a/bin/python
 JOBS=114306,114404,114469,114543,114544
 
@@ -13,7 +13,7 @@ test "$(git branch --show-current)" = "$BRANCH"
 git diff --cached --quiet
 grep -q '"status": "PASS"' "$ROOT/results/predictions_check.json"
 grep -q '"rows": 185402600' "$ROOT/results/predictions_check.json"
-test -s docs/group_a_full_handoff.md
+test -s docs/group_a/group_a_full_handoff.md
 
 mkdir -p "$REPORT/cleaning_audits" "$REPORT/shared_summaries" "$REPORT/logs"
 cp "$ROOT/results/baseline_coefficients.csv" "$REPORT/"
@@ -39,14 +39,14 @@ du -sh "$ROOT/clean" "$ROOT/prepared" "$ROOT/results/predictions" \
     > "$REPORT/disk_usage.txt"
 "$PYTHON" --version > "$REPORT/environment.txt"
 "$PYTHON" -m pip freeze > "$REPORT/requirements.txt"
-sha256sum scripts/group_a_full/*.py scripts/group_a_full/*.sh \
-    scripts/group_a_full/*.sbatch validation/*.py \
+sha256sum scripts/group_a/full/*.py scripts/group_a/full/*.sh \
+    scripts/group_a/full/*.sbatch validation/*.py \
     > "$REPORT/code_sha256.txt"
 
 cat > "$REPORT/README.md" <<'MD'
 # Group A: completed full-data results
 
-Start with [the teammate handoff](../../docs/group_a_full_handoff.md).
+Start with [the teammate handoff](../../../docs/group_a/group_a_full_handoff.md).
 
 These files describe the 48-month full-data run, not the earlier 0.5% sample.
 Training: 741,610,404 rows. Test: 185,402,600 rows. Prediction check: PASS.
@@ -72,12 +72,12 @@ for pattern in '__pycache__/' '*.py[cod]'; do
 done
 
 git add -- .gitignore \
-    docs/group_a_plan.md docs/group_a_running.md \
-    docs/group_a_full_running.md docs/group_a_full_validation.md \
-    docs/group_a_full_handoff.md \
-    scripts/group_a_full/*.py scripts/group_a_full/*.sh \
-    scripts/group_a_full/*.sbatch validation/*.py "$REPORT"
-git diff --cached --check -- docs/group_a_full_handoff.md scripts/group_a_full/collect_handoff.sh
+    docs/group_a/group_a_plan.md docs/group_a/group_a_running.md \
+    docs/group_a/group_a_full_running.md docs/group_a/group_a_full_validation.md \
+    docs/group_a/group_a_full_handoff.md \
+    scripts/group_a/full/*.py scripts/group_a/full/*.sh \
+    scripts/group_a/full/*.sbatch validation/*.py "$REPORT"
+git diff --cached --check -- docs/group_a/group_a_full_handoff.md scripts/group_a/full/collect_handoff.sh
 git diff --cached --stat
 if ! git diff --cached --quiet; then
     git commit -m "Publish full-data Group A models and teammate handoff"
@@ -86,4 +86,4 @@ git push -u origin "$BRANCH"
 test "$(git rev-parse HEAD)" = "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
 git log -1 --format='%h %s'
 git status --short
-printf '%s\n' "Published: https://github.com/danica-yang-star/DSCP-NYC-Taxi-Project/blob/$BRANCH/docs/group_a_full_handoff.md"
+printf '%s\n' "Published: https://github.com/danica-yang-star/DSCP-NYC-Taxi-Project/blob/$BRANCH/docs/group_a/group_a_full_handoff.md"

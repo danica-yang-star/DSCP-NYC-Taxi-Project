@@ -1,3 +1,5 @@
+> Integrated checkout: use the root README for current paths. The branch and HPC run records below identify the original analysis.
+
 # Group A Full-Data Analysis Handoff
 
 This analysis covers **January 2022 through December 2025, a total of 48 months**. Both models have been fitted, predictions for the entire test set are complete, and record-level prediction checks returned PASS.
@@ -5,8 +7,8 @@ This analysis covers **January 2022 through December 2025, a total of 48 months*
 ## 1. Start Here
 
 - Branch: [`xingyou/group-a-full-data`](https://github.com/danica-yang-star/DSCP-NYC-Taxi-Project/tree/xingyou/group-a-full-data).
-- Full-data code: [`scripts/group_a_full/`](../scripts/group_a_full/). Earlier top-level scripts such as `scripts/fit_models.py` and older results in `reports/` belong to the previous 0.5% sample analysis.
-- Small result files and run records: [`reports/group_a_full/`](../reports/group_a_full/).
+- Full-data code: [`scripts/group_a/full/`](../../scripts/group_a/full). Earlier top-level scripts such as `scripts/group_a/sample/fit_models.py` and older results in `reports/` belong to the previous 0.5% sample analysis.
+- Small result files and run records: [`reports/group_a/full/`](../../reports/group_a/full).
 - HPC repository: `/workspace/xyang666/nyc_tipping_A/repo`.
 - HPC data root: `/workspace/xyang666/nyc_tipping_A/full_v1`.
 - Python: `/workspace/xyang666/nyc_tipping_A/.venv-a/bin/python`.
@@ -14,11 +16,11 @@ This analysis covers **January 2022 through December 2025, a total of 48 months*
 To create a new working copy:
 
 ```bash
-git clone --branch xingyou/group-a-full-data \
+git clone \
   git@github.com:danica-yang-star/DSCP-NYC-Taxi-Project.git
 ```
 
-For an existing clone, save uncommitted changes before fetching and switching branches. Preserve other teammates' work. The push output and GitHub history identify the exact commit. `reports/group_a_full/code_sha256.txt` records checksums of the collected scripts.
+For an existing clone, save uncommitted changes before fetching and switching branches. Preserve other teammates' work. The push output and GitHub history identify the exact commit. `reports/group_a/full/code_sha256.txt` records checksums of the collected scripts.
 
 ## 2. Materials for the Agreed Division of Work
 
@@ -135,34 +137,34 @@ Confusion matrices, Brier scores, and log loss can be accumulated by batch and c
 | All test predictions | 114543 | 00:15:48 | 2 | 435992K (approximately 426 MiB) |
 | All prediction checks | 114544 | 00:02:40 | 1 | 382812K (approximately 374 MiB) |
 
-Fitting, prediction, and checking jobs all have state `COMPLETED` and exit code `0:0`. The models converged after 4 and 5 updates, respectively. Allocated CPUs are not average CPU utilization. Actual `TotalCPU`, requested memory, and job states are in [`job_resources.txt`](../reports/group_a_full/job_resources.txt); disk usage is in `disk_usage.txt`.
+Fitting, prediction, and checking jobs all have state `COMPLETED` and exit code `0:0`. The models converged after 4 and 5 updates, respectively. Allocated CPUs are not average CPU utilization. Actual `TotalCPU`, requested memory, and job states are in [`job_resources.txt`](../../reports/group_a/full/job_resources.txt); disk usage is in `disk_usage.txt`.
 
-**These commands document completed runs; do not resubmit them against the completed output directories.** Cleaning replaces the corresponding clean files, while prepare/fit/predict refuse to overwrite existing outputs. Complete Slurm `SubmitLine` records, including preparation job 114404, are exported directly from sacct to [`actual_submit_commands.txt`](../reports/group_a_full/actual_submit_commands.txt). That file is the authoritative command record.
+**These commands document completed runs; do not resubmit them against the completed output directories.** Cleaning replaces the corresponding clean files, while prepare/fit/predict refuse to overwrite existing outputs. Complete Slurm `SubmitLine` records, including preparation job 114404, are exported directly from sacct to [`actual_submit_commands.txt`](../../reports/group_a/full/actual_submit_commands.txt). That file is the authoritative command record.
 
 Submission working directory: `/workspace/xyang666/nyc_tipping_A/repo`. This run used the default `full_v1` root.
 
 ```bash
-sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+sbatch --array=1-48%2 scripts/group_a/full/clean_month.sbatch
 
 sbatch --partition=short --ntasks=1 --cpus-per-task=16 --mem-per-cpu=1G \
   --time=2-00:00:00 \
   --output=../full_v1/logs/models_%j.out --error=../full_v1/logs/models_%j.err \
-  scripts/group_a_full/run.sh fit_models
+  scripts/group_a/full/run.sh fit_models
 
 sbatch --partition=short --ntasks=1 --cpus-per-task=2 --mem-per-cpu=2G \
   --time=04:00:00 \
   --output=../full_v1/logs/predict_%j.out --error=../full_v1/logs/predict_%j.err \
-  scripts/group_a_full/run.sh predict
+  scripts/group_a/full/run.sh predict
 
 sbatch --partition=short --ntasks=1 --cpus-per-task=1 --mem=2G \
   --time=04:00:00 \
   --output=../full_v1/logs/check_%j.out --error=../full_v1/logs/check_%j.err \
-  scripts/group_a_full/run.sh check_predictions
+  scripts/group_a/full/run.sh check_predictions
 ```
 
 The cleaning script requests 1 CPU, 2G memory, and a 30-minute limit. It calls the cleaner with `--sample-fraction 1 --include-dropoff --force --batch-size 100000`. Although fields such as `sample_output` and `sample_rows` retain their names, fraction 1 saves all shared-valid records in this run.
 
-Small stdout and stderr files for preparation, fitting, prediction, and checking are in [`reports/group_a_full/logs/`](../reports/group_a_full/logs/); originals remain on HPC. Actual HPC package versions are exported to `requirements.txt`, and the interpreter version is in `environment.txt`. Collection does not install or upgrade packages.
+Small stdout and stderr files for preparation, fitting, prediction, and checking are in [`reports/group_a/full/logs/`](../../reports/group_a/full/logs); originals remain on HPC. Actual HPC package versions are exported to `requirements.txt`, and the interpreter version is in `environment.txt`. Collection does not install or upgrade packages.
 
 ## 7. File Access and Next Steps
 

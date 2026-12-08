@@ -1,6 +1,6 @@
 # Group A: completed full-data results
 
-Start with [the teammate handoff](../../docs/group_a_full_handoff.md).
+Start with [the teammate handoff](../../../docs/group_a/group_a_full_handoff.md).
 
 These files describe the 48-month full-data run, not the earlier 0.5% sample.
 Training: 741,610,404 rows. Test: 185,402,600 rows. Prediction check: PASS.
@@ -16,3 +16,7 @@ Training: 741,610,404 rows. Test: 185,402,600 rows. Prediction check: PASS.
 
 Large row-level data and predictions remain at
 `/workspace/xyang666/nyc_tipping_A/full_v1` on HPC.
+
+The collection-time `code_sha256.txt` refers to source paths on the original
+`xingyou/group-a-full-data` branch. It is historical evidence, not checksums
+of the reorganized checkout. See `docs/integration.md` at the repository root.

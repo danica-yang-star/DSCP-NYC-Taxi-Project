@@ -108,7 +108,7 @@ for name, formula in [
     table["or_ci_upper"] = np.exp(table["coef_ci_upper"])
 
     table.to_csv(
-        f"reports/group_a_{name}_results.csv",
+        f"reports/group_a/sample/group_a_{name}_results.csv",
         index_label="term"
     )
 

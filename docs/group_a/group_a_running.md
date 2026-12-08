@@ -27,7 +27,7 @@
 ```bash
 sbatch --partition short --cpus-per-task=8 --mem-per-cpu=2G \
   --time=00:30:00 --output=../logs/models_%j.out \
-  scripts/fit_models.sh
+  scripts/group_a/sample/fit_models.sh
 ```
 
 After the model job finishes successfully, check the exported predictions:
@@ -35,13 +35,13 @@ After the model job finishes successfully, check the exported predictions:
 ```bash
 sbatch --partition short --cpus-per-task=1 --mem-per-cpu=2G \
   --time=00:05:00 --output=../logs/predictions_check_%j.out \
-  scripts/check_predictions.sh
+  scripts/group_a/sample/check_predictions.sh
 ```
 
 ## Outputs
 
-- reports/group_a_baseline_results.csv
-- reports/group_a_full_results.csv
+- reports/group_a/sample/group_a_baseline_results.csv
+- reports/group_a/sample/group_a_full_results.csv
 
 These tables contain coefficients, coefficient standard errors,
 p-values, coefficient confidence intervals, odds ratios, and

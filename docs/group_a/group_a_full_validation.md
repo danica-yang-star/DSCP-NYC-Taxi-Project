@@ -76,10 +76,10 @@ export OMP_NUM_THREADS=2
 "$PYTHON" validation/make_sample_fixture.py \
   --samples /workspace/yli2955/dscp_nyc_taxi_shared/v1/samples \
   --root ../full_validation
-"$PYTHON" scripts/group_a_full/prepare_data.py --root ../full_validation --batch-size 17003
-"$PYTHON" scripts/group_a_full/fit_models.py --root ../full_validation
-"$PYTHON" scripts/group_a_full/predict.py --root ../full_validation --batch-size 23003
-"$PYTHON" scripts/group_a_full/check_predictions.py --root ../full_validation --batch-size 7919
+"$PYTHON" scripts/group_a/full/prepare_data.py --root ../full_validation --batch-size 17003
+"$PYTHON" scripts/group_a/full/fit_models.py --root ../full_validation
+"$PYTHON" scripts/group_a/full/predict.py --root ../full_validation --batch-size 23003
+"$PYTHON" scripts/group_a/full/check_predictions.py --root ../full_validation --batch-size 7919
 "$PYTHON" validation/validate_full_models.py --root ../full_validation
 ```
 

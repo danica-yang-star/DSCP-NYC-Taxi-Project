@@ -16,3 +16,4 @@ logs/
 slurm-*.out
 slurm-*.err
 *.log
+.mplconfig/

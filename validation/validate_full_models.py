@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/group_a_full"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/group_a/full"))
 from model import build_matrix, term_names
 from scipy.special import expit
 

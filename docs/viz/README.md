@@ -30,7 +30,9 @@ pip install -r requirements-viz.txt
 # NYC TLC taxi zone shapefile (not committed): unzip into data/reference/taxi_zones/
 #   https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
 
+mkdir -p logs
 sbatch slurm/viz_aggregate_array.sbatch
+# Wait for all 48 tasks to finish successfully before combining.
 srun --partition=short --mem=8G --time=00:10:00 \
     python scripts/viz/combine_months.py --agg-dir outputs/viz/agg --out-dir reports/viz/tables
 
@@ -40,11 +42,8 @@ srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_maps.py 
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_scatter.py --stats $T/zone_stats_full.csv --zones $Z --out-dir $F
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_routes.py  --od $T/od_flows_full.csv --zones $Z --out-dir $F
 srun --partition=short --mem=4G --time=00:10:00 python scripts/viz/plot_airports.py   --fare $T/fare_curve_full.csv --out-dir $F
-# Group B model predictions by fare band (coefficients from the Group B branch)
-mkdir -p outputs/viz/group_b
-P=reports/group_b/full_population/bq2; BR=origin/youming/group-b-positive-tip-modeling
-git show $BR:$P/effect_table_population.csv > outputs/viz/group_b/effect_table_population.csv
-git show $BR:$P/main_effects_population.json > outputs/viz/group_b/main_effects_population.json
+# Group B coefficients are included in this checkout.
+# Submit only after all monthly aggregation jobs have completed successfully.
 sbatch slurm/viz_predict_array.sbatch
 srun --partition=short --mem=4G --time=00:10:00 \
     python scripts/viz/combine_predictions.py --agg-dir outputs/viz/pred_agg --out $T/pred_fare_curve_full.csv

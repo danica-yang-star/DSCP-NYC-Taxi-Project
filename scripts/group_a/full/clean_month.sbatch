@@ -13,8 +13,8 @@ cd "$SLURM_SUBMIT_DIR"
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 
-PYTHON=/workspace/xyang666/nyc_tipping_A/.venv-a/bin/python
-ROOT=/workspace/xyang666/nyc_tipping_A/full_v1
+PYTHON=${GROUP_A_PYTHON:-python}
+ROOT=${GROUP_A_FULL_ROOT:-/workspace/xyang666/nyc_tipping_A/full_v1}
 TASK=$SLURM_ARRAY_TASK_ID
 test "$TASK" -ge 1 && test "$TASK" -le 48
 YEAR=$((2022 + (TASK - 1) / 12))
@@ -30,7 +30,7 @@ curl --fail --location --retry 3 --output "$JOB_TMP/raw.parquet" \
 curl --fail --location --retry 3 --output "$JOB_TMP/zones.csv" \
   "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
 
-/usr/bin/time -v "$PYTHON" -u scripts/group_a_full/clean_month.py \
+/usr/bin/time -v "$PYTHON" -u scripts/group_a/full/clean_month.py \
   --input "$JOB_TMP/raw.parquet" --zone-lookup "$JOB_TMP/zones.csv" \
   --year "$YEAR" --month "$MONTH" --sample-fraction 1 --include-dropoff --force --batch-size 100000 \
   --sample-output "$ROOT/clean/model_full_$NAME.parquet" \

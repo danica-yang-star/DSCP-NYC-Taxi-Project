@@ -18,8 +18,8 @@ set -euo pipefail
 PROJECT_DIR=${SLURM_SUBMIT_DIR:?submit from the repository root}
 DATA=${DATA:-/workspace/xyang666/nyc_tipping_A/full_v1/clean}
 OUT=${OUT:-outputs/viz/pred_agg}
-COEF=${COEF:-outputs/viz/group_b/effect_table_population.csv}
-MODEL_JSON=${MODEL_JSON:-outputs/viz/group_b/main_effects_population.json}
+COEF=${COEF:-reports/group_b/full_population/bq2/effect_table_population.csv}
+MODEL_JSON=${MODEL_JSON:-reports/group_b/full_population/bq2/main_effects_population.json}
 VENV=${VENV:-$PROJECT_DIR/.venv}
 
 cd "$PROJECT_DIR"

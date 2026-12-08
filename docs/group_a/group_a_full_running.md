@@ -1,3 +1,5 @@
+> Historical HPC installation notes: steps 1–2 describe completed runs. For the integrated checkout, install from the root README and use current script paths directly; the old conversation archive is not needed.
+
 # Group A: full-data workflow
 
 The completed HPC run and teammate entry point are documented in
@@ -5,12 +7,12 @@ The completed HPC run and teammate entry point are documented in
 the workflow; do not rerun them over the completed shared outputs.
 
 This version uses every eligible trip from January 2022 through December 2025.
-The earlier `scripts/*.py`, `reports/`, and Group A running instructions describe
+The earlier `scripts/group_a/sample/*.py`, `reports/group_a/sample/`, and Group A running instructions describe
 the 0.5% sample analysis. They are preserved and are not full-data results.
 
 ## Scope and implementation
 
-- Shared cleaning rules are unchanged. `scripts/group_a_full/clean_month.py`
+- Shared cleaning rules are unchanged. `scripts/group_a/full/clean_month.py`
   comes from `youming/shared-monthly-cleaning`, Git blob
   `70436403ab9e59eaa6a7ea233fa8969dc9482e2f`. Its entry point additionally limits
   Arrow threads to one and fails if row counts do not reconcile. The optional
@@ -76,7 +78,7 @@ In the existing HPC session:
 ```bash
 cd /workspace/xyang666/nyc_tipping_A/repo
 tar -xzf ../group_a_full_update.tar.gz
-rm -f scripts/group_a_full/clean_month_dropoff.sbatch docs/group_a_dropoff_column.md
+rm -f scripts/group_a/full/clean_month_dropoff.sbatch docs/group_a_dropoff_column.md
 mkdir -p ../full_v1/logs
 ```
 
@@ -100,7 +102,7 @@ free space is not proof of a personal quota; investigate any quota errors.
 ## 2. Submit all 48 full months
 
 ```bash
-sbatch --array=1-48%2 scripts/group_a_full/clean_month.sbatch
+sbatch --array=1-48%2 scripts/group_a/full/clean_month.sbatch
 squeue -u xyang666
 ```
 
@@ -136,7 +138,7 @@ the model-ready table still includes only the agreed model variables.
 ```bash
 sbatch --partition=short --cpus-per-task=1 --mem=2G --time=04:00:00 \
   --output=../full_v1/logs/prepare_%j.out --error=../full_v1/logs/prepare_%j.err \
-  scripts/group_a_full/run.sh prepare_data
+  scripts/group_a/full/run.sh prepare_data
 ```
 
 Proceed only after successful completion and
@@ -152,7 +154,7 @@ comparison. With default arguments, a missing month or a 0.5% input audit fails.
 ```bash
 sbatch --partition=short --ntasks=1 --cpus-per-task=16 --mem-per-cpu=1G --time=2-00:00:00 \
   --output=../full_v1/logs/models_%j.out --error=../full_v1/logs/models_%j.err \
-  scripts/group_a_full/run.sh fit_models
+  scripts/group_a/full/run.sh fit_models
 ```
 
 Job 114469 completed both full-data fits in 03:35:54, with 16 allocated CPUs
@@ -168,7 +170,7 @@ After a successful fit:
 ```bash
 sbatch --partition=short --ntasks=1 --cpus-per-task=2 --mem-per-cpu=2G --time=04:00:00 \
   --output=../full_v1/logs/predict_%j.out --error=../full_v1/logs/predict_%j.err \
-  scripts/group_a_full/run.sh predict
+  scripts/group_a/full/run.sh predict
 ```
 
 After successful prediction:
@@ -176,7 +178,7 @@ After successful prediction:
 ```bash
 sbatch --partition=short --ntasks=1 --cpus-per-task=1 --mem=2G --time=04:00:00 \
   --output=../full_v1/logs/check_%j.out --error=../full_v1/logs/check_%j.err \
-  scripts/group_a_full/run.sh check_predictions
+  scripts/group_a/full/run.sh check_predictions
 ```
 
 Read `../full_v1/results/predictions_check.json`; it must say `PASS` and match

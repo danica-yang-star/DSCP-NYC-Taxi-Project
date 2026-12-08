@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/group_a_full"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/group_a/full"))
 from clean_month import clean_month
 
 
