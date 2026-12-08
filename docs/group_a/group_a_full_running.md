@@ -37,7 +37,7 @@ the 0.5% sample analysis. They are preserved and are not full-data results.
   This is new numerical code, not an unchanged classroom example. It is checked
   against statsmodels in `group_a_full_validation.md`. No monthly coefficient
   averaging, SGD, regularization, or resampling is used.
-- Test records are used only for prediction and checks, not fitting or tuning.
+- Test records are used for prediction, checks and held-out evaluation, not fitting or tuning.
 
 ## Files
 
@@ -50,6 +50,7 @@ the 0.5% sample analysis. They are preserved and are not full-data results.
 | `fit_models.py` | Fit both models and export coefficients, SEs, p-values, ORs and CIs |
 | `predict.py` | Export both probabilities for every held-out record, by month |
 | `check_predictions.py` | Check record identities, labels, counts and probability validity |
+| `evaluate_full.py` | Recovered original evaluator: pooled binned AUC, probability scores and threshold metrics; see [evaluation.md](evaluation.md) |
 | `run.sh` | Small shell wrapper using the existing Python environment |
 
 No new Python packages are needed on HPC. Use the existing `.venv-a` environment.
@@ -186,6 +187,15 @@ the saved test counts. Checks raise errors on failure, so Slurm completion can
 be used for sequencing. Review output and resource logs after every stage;
 do not launch downstream jobs while an upstream stage is still running.
 
+## 6. Evaluate the saved test predictions
+
+The follow-up evaluation completed as Slurm job 114548. Its recovered standalone
+script, adapted to accept input/output arguments, is now `scripts/group_a/full/evaluate_full.py`, with archived results in
+`reports/group_a/full/model_evaluation.csv`. It uses the existing prediction
+files and does not refit either model. Follow [evaluation.md](evaluation.md)
+for its input/output arguments and a fresh output directory; the `run.sh` stage wrapper
+is not used for this historical evaluator.
+
 ## Final outputs and handoff
 
 - `results/baseline_coefficients.csv`, `results/full_coefficients.csv`:
@@ -201,8 +211,8 @@ do not launch downstream jobs while an upstream stage is still running.
 The teammate's metrics/plots must read prediction files incrementally too;
 concatenating approximately 185 million test rows can exhaust memory. Exact
 ranking metrics such as AUC need an appropriate large-data calculation, not
-an unannounced average of monthly AUCs. This package prepares the agreed model
-outputs; interpretation and evaluation remain the teammate's work.
+an unannounced average of monthly AUCs. The recovered evaluator pools 10,000
+probability-bin counts over all months, as documented in [evaluation.md](evaluation.md).
 
 Keep old sample outputs labelled as sample results. Copy the small new tables,
 manifests and actual resource summaries into a separate report directory in
