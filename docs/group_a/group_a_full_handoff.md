@@ -32,7 +32,7 @@ For an existing clone, save uncommitted changes before fetching and switching br
 | Define and share the training/test split | Saved `prepared/` files and `split_manifest.json`; use `is_test` rather than generate another split |
 | Specify baseline and full model predictors | Section 4 and `model.py`; no interactions or additional filtering are included |
 | Interpret odds ratios and confidence intervals; plot results | `baseline_coefficients.csv` and `full_coefficients.csv`, including coefficients, SEs, p-values, ORs, and 95% CIs |
-| Calculate metrics, plot results, and compare models | All 48 HPC `results/predictions/` files; compare both models on the same test records |
+| Calculate metrics, plot results, and compare models | All 48 HPC `results/predictions/` files; the subsequent evaluation script, metrics and job 114548 evidence are now archived in [evaluation.md](evaluation.md) |
 | Define and interpret robustness checks | Pending the group's agreed plan; Xingyou will rerun models accordingly. These checks are not claimed complete |
 | Organize analysis, plotting, and evaluation scripts | Use this branch as the starting point and retain your own scripts; this handoff provides data-processing code, model code, and run records |
 
@@ -110,7 +110,11 @@ The batch solver is a numerical implementation added for this data scale, rather
 | `baseline_probability` | Baseline model probability of a positive tip |
 | `full_probability` | Full model probability of a positive tip |
 
-Across 48 months, the predictions contain 185,402,600 records and 36,106,542 positive labels. Checks confirmed exact agreement of IDs and labels with the fixed test set, no missing values or duplicate/out-of-order IDs, and finite probabilities within [0,1]. These checks do not calculate AUC, accuracy, calibration, or comparative model performance; those are the teammate's next tasks.
+Across 48 months, the predictions contain 185,402,600 records and 36,106,542 positive labels. Checks confirmed exact agreement of IDs and labels with the fixed test set, no missing values or duplicate/out-of-order IDs, and finite probabilities within [0,1]. These identity checks do not calculate model performance. The subsequent
+held-out evaluation ran as job 114548; its evaluation computation, original metrics CSV and
+run evidence were recovered on 2026-12-08. See [evaluation.md](evaluation.md)
+for results, method and reproduction. This recovery does not add calibration
+or robustness analysis.
 
 Run evaluation and plotting computations on compute nodes through Slurm, reading by month or batch. This illustrates the reading pattern:
 
@@ -180,4 +184,5 @@ test -r /workspace/xyang666/nyc_tipping_A/full_v1/clean/model_full_2022-01.parqu
 
 Access has not yet been verified from a teammate's account. If a command produces no output, provide the actual HPC username so read-only access can be arranged for the necessary directories. Workspace-wide permissions have not been changed for this handoff.
 
-The teammate can proceed with descriptive analyses, result interpretation, evaluation, and plots. Robustness checks await the group's agreed plan; no additional model reruns have been performed or claimed complete for that task. Keep clean files, prepared data, fitted models, and predictions consistent. Agree on output locations before implementing a new plan to avoid overwriting shared data.
+The recovered evaluation supplies the agreed performance metrics; descriptive
+analyses, interpretation and plots remain separate work. Robustness checks await the group's agreed plan; no additional model reruns have been performed or claimed complete for that task. Keep clean files, prepared data, fitted models, and predictions consistent. Agree on output locations before implementing a new plan to avoid overwriting shared data.
