@@ -1,0 +1,6 @@
+# Visualization scripts (scripts/viz). Python 3.10+.
+numpy
+pandas
+pyarrow
+geopandas
+matplotlib
